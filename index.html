@@ -7,6 +7,13 @@
 <meta name="description" content="全日本 31 座主要雪場即時雪況、官方即時影像、雪票與交通整理。GitHub Pages 靜態版，GitHub Actions 定時更新資料。" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%84%3C/text%3E%3C/svg%3E" />
 <title>日本雪場即時雪況｜31 座主要雪場與即時影像</title>
+<script>
+window.__dataPromise = (location.protocol !== "file:" && window.fetch)
+  ? fetch("data.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(function(){ return null; })
+  : null;
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;800;900&display=swap" rel="stylesheet" />
@@ -706,6 +713,7 @@ var CATALOG = [
   "blurb": "樹林與非壓雪區比例高，粉雪日極受歡迎。"
  }
 ];
+/* SNAPSHOT_START */
 var SNAPSHOT = {
  "asOf": "2026-12-17T12:26:30.593Z",
  "source": "Japan Ski Map（彙整各雪場官方報告）+ Open-Meteo",
@@ -3389,6 +3397,7 @@ var SNAPSHOT = {
  }
 }
 ;
+/* SNAPSHOT_END */
 var FAV_KEY = "japan-ski-favorites";
 var favorites = loadFavs();
 var region = "全部";
@@ -3704,38 +3713,55 @@ document.getElementById("regionPills").addEventListener("click", function(e){
 window.addEventListener("storage", function(e){
   if (!e.key || e.key === FAV_KEY){
     favorites = loadFavs();
-    renderPills();
-    renderGrid();
+    if (isReady){ renderPills(); renderGrid(); }
   }
 });
 window.addEventListener("pageshow", function(e){
   if (e.persisted){
     favorites = loadFavs();
-    renderPills();
-    renderGrid();
+    if (isReady){ renderPills(); renderGrid(); }
+    if (location.protocol !== "file:" && window.fetch){
+      fetch("data.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function(res){ if (!res.ok) throw new Error(res.status); return res.json(); })
+        .then(function(data){ if (applyFreshData(data) && isReady) renderAll(); })
+        .catch(function(){});
+    }
   }
 });
-document.getElementById("q").addEventListener("input", renderGrid);
-document.getElementById("sort").addEventListener("change", renderGrid);
+document.getElementById("q").addEventListener("input", function(){ if (isReady) renderGrid(); });
+document.getElementById("sort").addEventListener("change", function(){ if (isReady) renderGrid(); });
 
+var isReady = false;
 function renderAll(){ renderHeroStats(); renderCamWall(); renderPills(); renderGrid(); }
-renderAll();
+function applyFreshData(data){
+  var curTs = Date.parse(SNAPSHOT.asOf) || 0;
+  var newTs = data && data.asOf ? (Date.parse(data.asOf) || 0) : 0;
+  if (data && data.resorts && newTs > curTs){
+    SNAPSHOT = data;
+    return true;
+  }
+  return false;
+}
 
-/* On GitHub Pages, data.json sits next to this page and is refreshed by
-   GitHub Actions; load it when present and newer than the baked snapshot. */
-var SHOULD_FETCH_DATA = true;
-if (SHOULD_FETCH_DATA && window.fetch){
-  fetch("data.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
-    .then(function(res){ if (!res.ok) throw new Error(res.status); return res.json(); })
-    .then(function(data){
-      var curTs = Date.parse(SNAPSHOT.asOf) || 0;
-      var newTs = data && data.asOf ? (Date.parse(data.asOf) || 0) : 0;
-      if (data && data.resorts && newTs > curTs){
-        SNAPSHOT = data;
-        renderAll();
-      }
-    })
-    .catch(function(){ /* keep baked snapshot */ });
+/* On GitHub Pages, wait for data.json (prefetched in <head>) before the first
+   render so stale baked snapshot data never flashes on load or reload. */
+if (window.__dataPromise){
+  var fallbackTimer = setTimeout(function(){
+    if (!isReady){ isReady = true; renderAll(); }
+  }, 2500);
+  window.__dataPromise.then(function(data){
+    clearTimeout(fallbackTimer);
+    var updated = applyFreshData(data);
+    if (!isReady){
+      isReady = true;
+      renderAll();
+    } else if (updated){
+      renderAll();
+    }
+  });
+} else {
+  isReady = true;
+  renderAll();
 }
 </script>
 </body>
