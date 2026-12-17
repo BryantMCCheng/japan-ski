@@ -69,6 +69,27 @@ select{border:1px solid var(--border);border-radius:999px;padding:8px 12px;backg
 .pill[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
 @media (prefers-color-scheme:dark){ .pill[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)} }
 .pill.fav[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tagbar{display:flex;align-items:center;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 0 2px}
+.tagbar::-webkit-scrollbar{display:none}
+.tagbar.expanded{flex-wrap:wrap;overflow-x:visible}
+.tagbar-label{flex:none;font-size:12.5px;font-weight:800;color:var(--dim);margin-right:2px;white-space:nowrap}
+.tag-chip{flex:none;min-height:2rem;border:1px solid var(--border);background:var(--surface);color:var(--text);
+  border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:5px;transition:background .15s,border-color .15s,color .15s,opacity .15s}
+.tag-chip small{font-size:11.5px;font-weight:700;color:var(--dim)}
+.tag-chip:hover{border-color:var(--ice)}
+.tag-chip[aria-pressed="true"]{background:var(--ice);border-color:var(--ice);color:#fff}
+.tag-chip[aria-pressed="true"] small{color:rgba(255,255,255,.88)}
+@media (prefers-color-scheme:dark){
+  .tag-chip[aria-pressed="true"]{color:#04201c}
+  .tag-chip[aria-pressed="true"] small{color:rgba(4,32,28,.8)}
+}
+.tag-chip.zero{opacity:.45}
+.tag-util{flex:none;min-height:2rem;border:1px dashed var(--border);background:transparent;color:var(--dim);
+  border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tag-util:hover{color:var(--text);border-color:var(--text)}
+.tag-util.mode{border-style:solid;background:var(--surface2);color:var(--text)}
+.tag-util.clear{border-style:solid;border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent)}
 
 h2.sec{font-size:clamp(21px,4vw,28px);font-weight:900;margin:34px 0 4px}
 .sec-sub{color:var(--dim);margin:0 0 14px;font-size:14.5px}
@@ -111,13 +132,21 @@ h2.sec{font-size:clamp(21px,4vw,28px);font-weight:900;margin:34px 0 4px}
 .meta{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:13px;color:var(--dim)}
 .meta b{color:var(--text)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:12px;border:1px solid var(--border);border-radius:999px;padding:2px 9px;color:var(--dim)}
+.tag{min-height:1.65rem;font-size:12px;border:1px solid var(--border);border-radius:999px;padding:2px 10px;
+  background:transparent;color:var(--dim);cursor:pointer;font-weight:600;transition:background .15s,border-color .15s,color .15s}
+.tag:hover{border-color:var(--ice);color:var(--ice)}
+.tag.active{background:color-mix(in srgb,var(--ice) 16%,transparent);border-color:var(--ice);color:var(--ice);font-weight:800}
 .card-actions{display:flex;gap:8px;margin-top:auto}
 .btn{flex:1;border-radius:10px;padding:10px 12px;font-weight:800;cursor:pointer;text-align:center;
   border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none;font-size:14.5px}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:44px 16px;background:var(--surface);
   border:1px dashed var(--border);border-radius:var(--radius)}
+.empty-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.empty-actions button{min-height:2.25rem;border:1px solid var(--border);background:var(--surface2);color:var(--text);
+  border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:800;cursor:pointer}
+.empty-actions button.primary{background:var(--ice);border-color:var(--ice);color:#fff}
+@media (prefers-color-scheme:dark){ .empty-actions button.primary{color:#04201c} }
 
 /* photos strip */
 .photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
@@ -199,6 +228,7 @@ footer{color:var(--dim);font-size:13px;line-height:1.7;margin-top:36px}
       </select>
     </div>
     <div class="pills" id="regionPills"></div>
+    <div class="tagbar" id="tagBar" role="group" aria-label="特色標籤篩選"></div>
   </div>
 
   <h2 class="sec">即時影像牆</h2>
@@ -3402,6 +3432,53 @@ var FAV_KEY = "japan-ski-favorites";
 var favorites = loadFavs();
 var region = "全部";
 var onlyFav = false;
+var PRIMARY_TAGS = ["粉雪", "初學友善", "夜滑", "春滑", "樹林", "溫泉", "樹冰", "家庭", "度假村", "長雪道"];
+var EXTRA_TAGS = (function(){
+  var seen = new Set(PRIMARY_TAGS);
+  var counts = {};
+  CATALOG.forEach(function(r){
+    (r.tags || []).forEach(function(t){
+      if (!seen.has(t)) counts[t] = (counts[t] || 0) + 1;
+    });
+  });
+  return Object.keys(counts).sort(function(a, b){
+    return (counts[b] - counts[a]) || a.localeCompare(b, "zh-Hant");
+  });
+})();
+var selectedTags = new Set();
+var tagMode = "and";
+var showAllTags = false;
+
+function resortMatchesTag(r, tag){
+  return (r.tags || []).some(function(t){ return t === tag || t.indexOf(tag) >= 0; });
+}
+function tagIsHighlighted(cardTag){
+  var hit = false;
+  selectedTags.forEach(function(sel){
+    if (cardTag === sel || cardTag.indexOf(sel) >= 0) hit = true;
+  });
+  return hit;
+}
+function resortMatchesTags(r, mode){
+  if (!selectedTags.size) return true;
+  var arr = Array.from(selectedTags);
+  var m = mode || tagMode;
+  return m === "or"
+    ? arr.some(function(t){ return resortMatchesTag(r, t); })
+    : arr.every(function(t){ return resortMatchesTag(r, t); });
+}
+function baseFilteredCatalog(){
+  var q = document.getElementById("q").value.trim().toLowerCase();
+  return CATALOG.filter(function(r){
+    if (!onlyFav && region !== "全部" && r.region !== region) return false;
+    if (onlyFav && !favorites.has(r.slug)) return false;
+    if (q){
+      var hay = (r.name + " " + r.nameEn + " " + r.nameJa + " " + r.prefecture + " " + r.tags.join(" ")).toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+}
 
 function loadFavs(){
   try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); }
@@ -3505,6 +3582,40 @@ function renderPills(){
   document.getElementById("regionPills").innerHTML = html;
 }
 
+function renderTagBar(){
+  var bar = document.getElementById("tagBar");
+  if (!bar) return;
+  var base = baseFilteredCatalog();
+  var visibleTags = showAllTags ? PRIMARY_TAGS.concat(EXTRA_TAGS) : PRIMARY_TAGS.slice();
+  var customSelected = Array.from(selectedTags).filter(function(t){ return visibleTags.indexOf(t) < 0; });
+  visibleTags = customSelected.concat(visibleTags);
+  var html = '<span class="tagbar-label">特色標籤</span>';
+  if (selectedTags.size >= 2){
+    html += '<button type="button" class="tag-util mode" id="tagModeBtn" title="切換多選篩選條件">' +
+      (tagMode === "and" ? "全部符合 ⇄" : "任一符合 ⇄") + "</button>";
+  }
+  if (selectedTags.size > 0){
+    html += '<button type="button" class="tag-util clear" id="clearTagsBtn">清除（' + selectedTags.size + "）✕</button>";
+  }
+  visibleTags.forEach(function(tag){
+    var active = selectedTags.has(tag);
+    var count = base.filter(function(r){
+      if (!resortMatchesTag(r, tag)) return false;
+      if (active || tagMode === "or" || !selectedTags.size) return true;
+      return resortMatchesTags(r, "and");
+    }).length;
+    html += '<button type="button" class="tag-chip' + (count === 0 && !active ? " zero" : "") +
+      '" data-tag-filter="' + esc(tag) + '" aria-pressed="' + active + '">' +
+      esc(tag) + "<small>" + count + "</small></button>";
+  });
+  if (EXTRA_TAGS.length){
+    html += '<button type="button" class="tag-util" id="moreTagsBtn" aria-expanded="' + showAllTags + '">' +
+      (showAllTags ? "收合標籤 ▴" : "更多標籤 +" + EXTRA_TAGS.length + " ▾") + "</button>";
+  }
+  bar.className = "tagbar" + (showAllTags ? " expanded" : "");
+  bar.innerHTML = html;
+}
+
 function cardHtml(r){
   var s = snap(r.slug);
   var fav = favorites.has(r.slug);
@@ -3528,23 +3639,18 @@ function cardHtml(r){
       "<span>未來 3 日降雪 <b>" + fc3(s).toFixed(0) + " cm</b></span>" +
       (s.windKmh != null ? "<span>風速 <b>" + s.windKmh.toFixed(0) + " km/h</b></span>" : "") +
     "</div>" +
-    '<div class="tags">' + r.tags.map(function(t){ return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
+    '<div class="tags">' + r.tags.map(function(t){
+      var act = tagIsHighlighted(t);
+      return '<button type="button" class="tag' + (act ? " active" : "") + '" data-tag="' + esc(t) + '" aria-pressed="' + act + '">' + esc(t) + "</button>";
+    }).join("") + "</div>" +
     '<div class="card-actions"><button type="button" class="btn primary" data-detail="' + esc(r.slug) + '">詳情</button>' + camBtn + "</div>" +
   "</article>";
 }
 
 function renderGrid(){
-  var q = document.getElementById("q").value.trim().toLowerCase();
   var sort = document.getElementById("sort").value;
-  var list = CATALOG.filter(function(r){
-    if (!onlyFav && region !== "全部" && r.region !== region) return false;
-    if (onlyFav && !favorites.has(r.slug)) return false;
-    if (q){
-      var hay = (r.name + " " + r.nameEn + " " + r.nameJa + " " + r.prefecture + " " + r.tags.join(" ")).toLowerCase();
-      if (hay.indexOf(q) < 0) return false;
-    }
-    return true;
-  });
+  var base = baseFilteredCatalog();
+  var list = base.filter(function(r){ return resortMatchesTags(r); });
   var val = {
     newSnow: function(r){ return snap(r.slug).newSnowCm; },
     snow: function(r){ return snap(r.slug).snowTopCm; },
@@ -3566,16 +3672,40 @@ function renderGrid(){
   }
   var secEl = document.getElementById("gridSec");
   if (secEl) secEl.textContent = onlyFav ? "我的收藏" : "雪場一覽";
+  var tagSummary = "";
+  if (selectedTags.size){
+    var sep = tagMode === "or" ? " ／ " : " ＋ ";
+    tagSummary = "（標籤：" + Array.from(selectedTags).join(sep) + "）";
+  }
   document.getElementById("gridSub").textContent = (onlyFav
-    ? "顯示 " + list.length + " 座已收藏雪場（共 " + favorites.size + " 座收藏）。"
-    : "顯示 " + list.length + " / " + CATALOG.length + " 座。") +
+    ? "顯示 " + list.length + " 座已收藏雪場（共 " + favorites.size + " 座收藏）" + tagSummary + "。"
+    : "顯示 " + list.length + " / " + CATALOG.length + " 座" + tagSummary + "。") +
     "點「詳情」看分區雪況、雪道難度、7 日降雪預報與全部鏡頭。";
-  var emptyMsg = onlyFav
-    ? (favorites.size ? "已收藏的雪場中沒有符合條件的項目，清除搜尋關鍵字即可查看全部收藏。" : "尚未收藏任何雪場。點「全部」瀏覽雪場，或點卡片右上角的 ☆ 加入收藏吧。")
-    : "沒有符合條件的雪場。換個關鍵字試試。";
+  var emptyHtml = "";
+  if (!list.length){
+    var emptyMsg, actions = "";
+    if (selectedTags.size){
+      var tagListTxt = Array.from(selectedTags).join(tagMode === "or" ? "／" : " ＋ ");
+      emptyMsg = "沒有" + (selectedTags.size > 1 && tagMode === "and" ? "同時" : "") + "符合「" + esc(tagListTxt) + "」的雪場。";
+      var orCount = (selectedTags.size >= 2 && tagMode === "and")
+        ? base.filter(function(r){ return resortMatchesTags(r, "or"); }).length : 0;
+      if (orCount > 0){
+        actions += '<button type="button" class="primary" data-tag-action="or">改用「任一符合」（顯示 ' + orCount + " 座）</button>";
+      }
+      actions += '<button type="button" data-tag-action="clear">清除標籤篩選</button>';
+      if (actions) actions = '<div class="empty-actions">' + actions + "</div>";
+    } else if (onlyFav){
+      emptyMsg = favorites.size
+        ? "已收藏的雪場中沒有符合條件的項目，清除搜尋關鍵字即可查看全部收藏。"
+        : "尚未收藏任何雪場。點「全部」瀏覽雪場，或點卡片右上角的 ☆ 加入收藏吧。";
+    } else {
+      emptyMsg = "沒有符合條件的雪場。換個關鍵字試試。";
+    }
+    emptyHtml = '<div class="empty">' + emptyMsg + actions + "</div>";
+  }
   document.getElementById("grid").innerHTML = list.length
     ? list.map(cardHtml).join("")
-    : '<div class="empty">' + emptyMsg + "</div>";
+    : emptyHtml;
 }
 
 function detailHtml(r){
@@ -3669,6 +3799,14 @@ dlg.addEventListener("click", function(e){
   if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dlg.close();
 });
 
+function toggleTag(tag){
+  if (selectedTags.has(tag)) selectedTags.delete(tag); else selectedTags.add(tag);
+  if (selectedTags.size < 2) tagMode = "and";
+  renderTagBar();
+  renderGrid();
+  scrollToGrid();
+}
+
 document.getElementById("grid").addEventListener("click", function(e){
   var favBtn = closestEl(e.target, "[data-fav]");
   if (favBtn){
@@ -3678,11 +3816,26 @@ document.getElementById("grid").addEventListener("click", function(e){
     saveFavs();
     renderPills();
     if (onlyFav){
+      renderTagBar();
       renderGrid();
     } else {
       favBtn.setAttribute("aria-pressed", String(isFav));
       favBtn.textContent = isFav ? "★" : "☆";
     }
+    return;
+  }
+  var tagBtn = closestEl(e.target, "[data-tag]");
+  if (tagBtn){
+    toggleTag(tagBtn.getAttribute("data-tag"));
+    return;
+  }
+  var tagAction = closestEl(e.target, "[data-tag-action]");
+  if (tagAction){
+    var act = tagAction.getAttribute("data-tag-action");
+    if (act === "or") tagMode = "or";
+    else if (act === "clear"){ selectedTags.clear(); tagMode = "and"; }
+    renderTagBar();
+    renderGrid();
     return;
   }
   var det = closestEl(e.target, "[data-detail]");
@@ -3694,6 +3847,7 @@ document.getElementById("regionPills").addEventListener("click", function(e){
     region = pill.getAttribute("data-region");
     onlyFav = false;
     renderPills();
+    renderTagBar();
     renderGrid();
     scrollToGrid();
     return;
@@ -3702,24 +3856,51 @@ document.getElementById("regionPills").addEventListener("click", function(e){
     onlyFav = !onlyFav;
     if (onlyFav){
       region = "全部";
+      selectedTags.clear();
+      tagMode = "and";
       var qEl = document.getElementById("q");
       if (qEl && qEl.value) qEl.value = "";
     }
     renderPills();
+    renderTagBar();
     renderGrid();
     scrollToGrid();
+  }
+});
+document.getElementById("tagBar").addEventListener("click", function(e){
+  var chip = closestEl(e.target, "[data-tag-filter]");
+  if (chip){
+    toggleTag(chip.getAttribute("data-tag-filter"));
+    return;
+  }
+  if (closestEl(e.target, "#tagModeBtn")){
+    tagMode = tagMode === "and" ? "or" : "and";
+    renderTagBar();
+    renderGrid();
+    return;
+  }
+  if (closestEl(e.target, "#clearTagsBtn")){
+    selectedTags.clear();
+    tagMode = "and";
+    renderTagBar();
+    renderGrid();
+    return;
+  }
+  if (closestEl(e.target, "#moreTagsBtn")){
+    showAllTags = !showAllTags;
+    renderTagBar();
   }
 });
 window.addEventListener("storage", function(e){
   if (!e.key || e.key === FAV_KEY){
     favorites = loadFavs();
-    if (isReady){ renderPills(); renderGrid(); }
+    if (isReady){ renderPills(); renderTagBar(); renderGrid(); }
   }
 });
 window.addEventListener("pageshow", function(e){
   if (e.persisted){
     favorites = loadFavs();
-    if (isReady){ renderPills(); renderGrid(); }
+    if (isReady){ renderPills(); renderTagBar(); renderGrid(); }
     if (location.protocol !== "file:" && window.fetch){
       fetch("data.json?t=" + Date.now(), { cache: "no-store" })
         .then(function(res){ if (!res.ok) throw new Error(res.status); return res.json(); })
@@ -3728,11 +3909,13 @@ window.addEventListener("pageshow", function(e){
     }
   }
 });
-document.getElementById("q").addEventListener("input", function(){ if (isReady) renderGrid(); });
+document.getElementById("q").addEventListener("input", function(){
+  if (isReady){ renderTagBar(); renderGrid(); }
+});
 document.getElementById("sort").addEventListener("change", function(){ if (isReady) renderGrid(); });
 
 var isReady = false;
-function renderAll(){ renderHeroStats(); renderCamWall(); renderPills(); renderGrid(); }
+function renderAll(){ renderHeroStats(); renderCamWall(); renderPills(); renderTagBar(); renderGrid(); }
 function applyFreshData(data){
   var curTs = Date.parse(SNAPSHOT.asOf) || 0;
   var newTs = data && data.asOf ? (Date.parse(data.asOf) || 0) : 0;
