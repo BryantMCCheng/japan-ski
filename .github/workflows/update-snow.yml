@@ -1,29 +1,37 @@
-name: 更新雪況資料
+name: 更新雪況與部署網站
 
 on:
   schedule:
-    # UTC 22:17 / 04:17 / 10:17 = 日本時間 07:17 / 13:17 / 19:17
+    # UTC 22:17 / 04:17 / 10:17 = 台北時間 06:17 / 12:17 / 18:17 = 日本時間 07:17 / 13:17 / 19:17
     - cron: "17 22,4,10 * * *"
+  push:
+    branches: [master, main]
   workflow_dispatch: {}
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: update-snow
+  group: pages
   cancel-in-progress: false
 
 jobs:
   update:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
       - name: 抓取最新雪況
         run: node scripts/update-data.mjs
-      - name: 有變更才 commit
+      - name: 有變更才 commit 並推送
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -32,5 +40,38 @@ jobs:
             echo "data.json 無變更"
           else
             git commit -m "更新雪況資料 $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')"
-            git push
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: update
+    if: always() && (needs.update.result == 'success' || needs.update.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.update.outputs.sha || github.sha }}
+      - name: 整理靜態網站檔案
+        run: |
+          mkdir -p _site
+          cp index.html data.json _site/
+          cp -r assets _site/
+          touch _site/.nojekyll
+      - name: 設定 GitHub Pages
+        uses: actions/configure-pages@v6
+      - name: 上傳 Pages 檔案
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
