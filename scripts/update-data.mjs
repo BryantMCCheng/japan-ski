@@ -3,7 +3,7 @@
 // 抓取 Japan Ski Map 繁中雪場頁（彙整各雪場官方報告）與 Open-Meteo 天氣，
 // 輸出 repo 根目錄的 data.json，網頁開啟時會讀取它。
 // 解析不到的欄位一律存 null，網頁顯示「暫無最新資料」，不推測數字。
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 
 const CATALOG = [
  {
@@ -507,7 +507,8 @@ function parseResortPage(html, slug, resortName) {
   const subAreas = [];
   const todayDate = (html.match(/data-today-date="([\d-]+)"/) || [])[1];
   const jstToday = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-  const fresh = !todayDate || todayDate === jstToday;
+  const ageDays = todayDate ? Math.round((Date.parse(jstToday) - Date.parse(todayDate)) / 86400e3) : 0;
+  const fresh = !todayDate || (Number.isFinite(ageDays) && ageDays >= -1 && ageDays <= 2);
   const todayStart = fresh ? html.indexOf('<ul class="today-list">') : -1;
   const sectionStart = fresh ? html.indexOf('<section id="today"') : -1;
   const chunks = [];
@@ -602,6 +603,36 @@ function parseResortPage(html, slug, resortName) {
   };
 }
 
+const DATA_URL = new URL("../data.json", import.meta.url);
+let prevResorts = {};
+try {
+  const prev = JSON.parse(await readFile(DATA_URL, "utf8"));
+  if (prev && prev.resorts) prevResorts = prev.resorts;
+} catch {}
+
+async function fetchRetry(url, opts, tries = 3, baseDelayMs = 1500) {
+  let last;
+  for (let k = 0; k < tries; k++) {
+    try {
+      const res = await fetch(url, opts);
+      if (res.status === 429 && k < tries - 1) {
+        const retryAfter = Number(res.headers.get("retry-after"));
+        const waitMs = Number.isFinite(retryAfter) && retryAfter > 0
+          ? Math.min(retryAfter * 1000, 15000)
+          : baseDelayMs * (k + 1) * 2;
+        await new Promise((r) => setTimeout(r, waitMs));
+        continue;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res;
+    } catch (e) {
+      last = e;
+      if (k < tries - 1) await new Promise((r) => setTimeout(r, baseDelayMs * (k + 1)));
+    }
+  }
+  throw last;
+}
+
 async function fetchWeather() {
   const lats = CATALOG.map((r) => r.lat).join(",");
   const lons = CATALOG.map((r) => r.lon).join(",");
@@ -609,8 +640,9 @@ async function fetchWeather() {
     `&current=temperature_2m,weather_code,wind_speed_10m` +
     `&daily=snowfall_sum,temperature_2m_max,temperature_2m_min` +
     `&timezone=Asia%2FTokyo&forecast_days=7&past_days=3`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Open-Meteo ${res.status}`);
+  const res = await fetchRetry(url, {
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; japan-ski-github-pages)" },
+  }, 3, 2500);
   const data = await res.json();
   const map = new Map();
   CATALOG.forEach((r, idx) => {
@@ -635,44 +667,33 @@ async function fetchWeather() {
 }
 
 const weather = await fetchWeather().catch((e) => {
-  console.error("天氣抓取失敗，僅更新雪況：", e.message);
+  console.error("天氣抓取失敗，保留既有天氣資料並僅更新雪況：", e.message);
   return new Map();
 });
-
-async function fetchRetry(url, opts, tries = 3) {
-  let last;
-  for (let k = 0; k < tries; k++) {
-    try {
-      const res = await fetch(url, opts);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res;
-    } catch (e) {
-      last = e;
-      await new Promise((r) => setTimeout(r, 1500 * (k + 1)));
-    }
-  }
-  throw last;
-}
 
 const resorts = {};
 let ok = 0;
 for (const r of CATALOG) {
+  const prev = prevResorts[r.slug] || {};
   try {
     const res = await fetchRetry(`https://japanskimap.com/zh-tw/resorts/${r.slug}/`, {
       headers: { "User-Agent": "Mozilla/5.0 (compatible; japan-ski-github-pages)" },
     });
     const html = await res.text();
-    const w = weather.get(r.slug) || {};
+    const w = weather.get(r.slug);
     resorts[r.slug] = {
       ...parseResortPage(html, r.slug, r.name),
-      tempC: w.tempC ?? null, windKmh: w.windKmh ?? null,
-      weatherCode: w.weatherCode ?? null,
-      forecast: w.forecast || [], pastSnowCm: w.pastSnowCm ?? null,
+      tempC: w ? (w.tempC ?? null) : (prev.tempC ?? null),
+      windKmh: w ? (w.windKmh ?? null) : (prev.windKmh ?? null),
+      weatherCode: w ? (w.weatherCode ?? null) : (prev.weatherCode ?? null),
+      forecast: w ? (w.forecast || []) : (prev.forecast || []),
+      pastSnowCm: w ? (w.pastSnowCm ?? null) : (prev.pastSnowCm ?? null),
     };
     ok++;
     console.log(`ok ${r.slug} 積雪=${resorts[r.slug].snowTopCm} 新雪=${resorts[r.slug].newSnowCm} 鏡頭=${resorts[r.slug].cams.length}`);
   } catch (e) {
     console.error(`fail ${r.slug}: ${e.message}`);
+    if (prevResorts[r.slug]) resorts[r.slug] = prevResorts[r.slug];
   }
   await new Promise((resolve) => setTimeout(resolve, 300));
 }
@@ -686,5 +707,5 @@ const out = {
   source: "Japan Ski Map（彙整各雪場官方報告）+ Open-Meteo",
   resorts,
 };
-await writeFile(new URL("../data.json", import.meta.url), JSON.stringify(out, null, 1) + "\n");
+await writeFile(DATA_URL, JSON.stringify(out, null, 1) + "\n");
 console.log(`完成：${ok}/${CATALOG.length} 座，data.json 已寫入`);
