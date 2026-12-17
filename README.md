@@ -28,18 +28,16 @@
    git push -u origin main
    ```
 
-3. repo **Settings → Pages**：Source 選 **Deploy from a branch**，
-   Branch 選 `main`、資料夾選 `/ (root)`，Save。
-   約一分鐘後網址為 `https://你的帳號.github.io/japan-ski/`。
-4. repo **Settings → Actions → General → Workflow permissions**：
-   選 **Read and write permissions**，Save（讓自動更新能把新資料寫回 repo）。
-5. **Actions** 分頁 →「更新雪況資料」→ **Run workflow** 手動跑一次確認成功。
+3. repo **Settings → Pages**：Source 選 **GitHub Actions**。
+   部署完成後網址為 `https://你的帳號.github.io/japan-ski/`。
+4. **Actions** 分頁 →「更新雪況與部署網站」→ **Run workflow** 手動跑一次確認成功。
 
 ## 自動更新
 
-GitHub Actions 每天日本時間 07:17、13:17、19:17 執行
+GitHub Actions 每天台北時間 06:17、12:17、18:17（日本時間 07:17、13:17、19:17）執行
 `scripts/update-data.mjs`，抓 Japan Ski Map 彙整的各雪場官方報告與
-Open-Meteo 天氣，寫回 `data.json` 並 commit，Pages 隨即重新發布。
+Open-Meteo 天氣，寫回 `data.json` 並 commit，接著在同一個 workflow 內直接透過
+`actions/deploy-pages` 同步部署到 GitHub Pages（推送程式碼到主分支時也會自動部署）。
 即時影像是官方 YouTube 直播嵌入，永遠是當下畫面。
 收藏存在各自瀏覽器的本機儲存，不同步、不需登入。
 
