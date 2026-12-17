@@ -120,23 +120,11 @@ h2.sec{font-size:clamp(21px,4vw,28px);font-weight:900;margin:34px 0 4px}
 .photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;color:#fff;font-weight:800;
   background:linear-gradient(180deg,transparent,rgba(6,20,38,.75))}
 
-/* github section */
-.gh{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
-.gh h2{margin:0 0 6px;font-size:clamp(21px,4vw,28px);font-weight:900}
-.gh p{color:var(--dim);line-height:1.65;margin:6px 0}
-.gh .dl{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:900;
-  border-radius:12px;padding:13px 22px;text-decoration:none;margin:10px 0 4px;font-size:16px}
-.gh ol{margin:14px 0;padding-left:22px;line-height:1.75}
-.gh ol li{margin:8px 0}
-.gh code{background:var(--surface2);border-radius:6px;padding:1px 7px;font-size:13.5px;word-break:break-all}
-.gh pre{background:var(--navy);color:#e8f1f9;border-radius:12px;padding:14px 16px;white-space:pre-wrap;word-break:break-all;
-  font-size:13.5px;line-height:1.65;margin:10px 0}
-.gh pre code{background:none;color:inherit;padding:0}
-.copy-btn{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:9px;
-  padding:7px 14px;font-weight:800;cursor:pointer;font-size:13.5px}
-.filetree{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
-.note{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface2);font-size:14px}
-.note p{margin:4px 0;color:var(--text)}
+/* info note */
+.note{border:1px solid var(--border);border-radius:14px;padding:16px 18px;background:var(--surface);box-shadow:var(--shadow);font-size:14px;line-height:1.65;margin-top:24px}
+.note p{margin:6px 0;color:var(--dim)}
+.note strong{color:var(--text)}
+.note code{background:var(--surface2);color:var(--text);border-radius:6px;padding:1px 7px;font-size:13px;word-break:break-all}
 
 /* dialog */
 dialog{border:0;border-radius:18px;padding:0;max-width:760px;width:calc(100vw - 24px);max-height:88vh;
@@ -189,7 +177,6 @@ footer{color:var(--dim);font-size:13px;line-height:1.7;margin-top:36px}
   <div class="asof">
     <span><span class="dot"></span><span id="asOfText">資料載入中…</span></span>
     <span>雪況來源：Japan Ski Map（彙整各雪場官方報告）・天氣：Open-Meteo 模式估計</span>
-    <a href="#github">放到 GitHub Pages →</a>
   </div>
 
   <div class="controls" id="controls">
@@ -220,41 +207,10 @@ footer{color:var(--dim);font-size:13px;line-height:1.7;margin-top:36px}
     <figure><img src="assets/happo.jpg" alt="白馬八方尾根雪場與北阿爾卑斯山景" loading="lazy" /><figcaption>白馬八方尾根</figcaption></figure>
   </div>
 
-  <h2 class="sec" id="github">放到 GitHub Pages 分享給朋友</h2>
-  <p class="sec-sub">這一頁就是 GitHub Pages 版：純靜態檔案，沒有後台。下載整包、推上 GitHub，朋友拿到連結就能開。</p>
-  <section class="gh">
-    <h2>下載與上架</h2>
-    <p>壓縮包內含網頁本體、初始雪況資料、每日自動更新腳本與 GitHub Actions 設定。解壓後把全部檔案放進一個公開 repo 即可。</p>
-    <a class="dl" href="assets/japan-ski-github-pages.zip" download>⬇ 下載 GitHub Pages 整包（zip）</a>
-    <p class="filetree">japan-ski/<br />
-      ├─ index.html（網頁本體）<br />
-      ├─ data.json（雪況資料，Actions 自動更新）<br />
-      ├─ assets/（照片）<br />
-      ├─ scripts/update-data.mjs（抓雪況的腳本）<br />
-      └─ .github/workflows/update-snow.yml（定時更新與部署設定）</p>
-
-    <ol>
-      <li>在 GitHub 建立一個<strong>公開</strong> repo，例如 <code>japan-ski</code>（不要勾選自動建立 README）。</li>
-      <li>解壓 zip，在資料夾裡執行下面指令推上去（把 <code>你的帳號</code> 換成你的 GitHub 帳號）：</li>
-    </ol>
-    <pre><code id="gitCmds">git init
-git add .
-git commit -m "日本雪場即時雪況"
-git branch -M main
-git remote add origin https://github.com/你的帳號/japan-ski.git
-git push -u origin main</code></pre>
-    <button class="copy-btn" type="button" data-copy="gitCmds">複製指令</button>
-
-    <ol start="3">
-      <li>到 repo 的 <strong>Settings → Pages</strong>，Source 選 <strong>GitHub Actions</strong>。約一分鐘後網址就是 <code>https://你的帳號.github.io/japan-ski/</code>。</li>
-      <li>到 <strong>Actions</strong> 分頁，選「更新雪況與部署網站」按 <strong>Run workflow</strong> 手動跑一次，確認成功。之後每天台北時間 06:17、12:17、18:17（日本時間 07:17、13:17、19:17）自動更新並同步部署。</li>
-    </ol>
-
-    <div class="note">
-      <p><strong>更新方式：</strong>GitHub Actions 定時執行 <code>scripts/update-data.mjs</code>，抓 Japan Ski Map 彙整的各雪場官方報告與 Open-Meteo 天氣，寫回 <code>data.json</code> 並直接部署到 GitHub Pages；網頁開啟時讀取同目錄的最新 <code>data.json</code>。即時影像是官方 YouTube 直播嵌入，永遠是當下畫面。</p>
-      <p><strong>收藏：</strong>存在各自瀏覽器的本機儲存，每個人收藏自己的，不會同步，也不需要登入。</p>
-      <p><strong>費用：</strong>公開 repo 的 GitHub Pages 與 Actions 都免費。repo 若 60 天沒有任何活動，GitHub 會暫停排程，到 Actions 分頁重新啟用即可（自動 commit 本身也算活動，一般不會被停）。</p>
-    </div>
+  <section class="note" aria-label="使用與更新說明">
+    <p><strong>更新方式：</strong>GitHub Actions 定時執行 <code>scripts/update-data.mjs</code>，抓 Japan Ski Map 彙整的各雪場官方報告與 Open-Meteo 天氣，寫回 <code>data.json</code> 並直接部署到 GitHub Pages；網頁開啟時讀取同目錄的最新 <code>data.json</code>。即時影像是官方 YouTube 直播嵌入，永遠是當下畫面。</p>
+    <p><strong>收藏：</strong>存在各自瀏覽器的本機儲存，每個人收藏自己的，不會同步，也不需要登入。</p>
+    <p><strong>費用：</strong>公開 repo 的 GitHub Pages 與 Actions 都免費。repo 若 60 天沒有任何活動，GitHub 會暫停排程，到 Actions 分頁重新啟用即可（自動 commit 本身也算活動，一般不會被停）。</p>
   </section>
 
   <footer>
@@ -3761,23 +3717,6 @@ window.addEventListener("pageshow", function(e){
 });
 document.getElementById("q").addEventListener("input", renderGrid);
 document.getElementById("sort").addEventListener("change", renderGrid);
-
-document.querySelectorAll("[data-copy]").forEach(function(btn){
-  btn.addEventListener("click", function(){
-    var el = document.getElementById(btn.getAttribute("data-copy"));
-    var text = el ? el.textContent : "";
-    function done(){ btn.textContent = "已複製 ✓"; setTimeout(function(){ btn.textContent = "複製指令"; }, 2000); }
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
-    } else fallback();
-    function fallback(){
-      var ta = document.createElement("textarea");
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); done(); } catch(e){}
-      ta.remove();
-    }
-  });
-});
 
 function renderAll(){ renderHeroStats(); renderCamWall(); renderPills(); renderGrid(); }
 renderAll();
