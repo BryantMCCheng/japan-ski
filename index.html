@@ -1,0 +1,3740 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="全日本 31 座主要雪場即時雪況、官方即時影像、雪票與交通整理。GitHub Pages 靜態版，GitHub Actions 定時更新資料。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%84%3C/text%3E%3C/svg%3E" />
+<title>日本雪場即時雪況｜31 座主要雪場與即時影像</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;800;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eef3f8; --surface:#fff; --surface2:#e3ecf5; --text:#0b1d33; --dim:#52697f;
+  --border:#cfdce9; --accent:#e85d0c; --on-accent:#fff; --ice:#0b7d6e; --navy:#0b1d33;
+  --good:#0b7d6e; --warn:#b25e00; --radius:14px;
+  --shadow:0 10px 30px rgba(11,29,51,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#081627; --surface:#12283f; --surface2:#1a3350; --text:#f4f7fa; --dim:#9db2c6;
+    --border:#24405e; --accent:#ff7a29; --on-accent:#1a0e02; --ice:#38d6c4; --good:#38d6c4; --warn:#ffb25e;
+    --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Noto Sans TC","Hiragino Sans","PingFang TC",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select,input{min-height:2.5rem;font:inherit}
+a{color:var(--ice)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px}
+
+/* hero */
+.hero{position:relative;border-radius:0 0 24px 24px;overflow:hidden;background:var(--navy);color:#fff}
+.hero img{width:100%;height:min(52vw,430px);min-height:300px;object-fit:cover;display:block;opacity:.92}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,38,.18),rgba(6,20,38,.78) 82%)}
+.hero-in{position:absolute;inset:auto 0 0 0;max-width:1180px;margin:0 auto;padding:22px 16px 20px}
+.hero h1{margin:0;font-size:clamp(30px,6vw,54px);font-weight:900;letter-spacing:.01em;line-height:1.12}
+.hero p{margin:8px 0 0;max-width:640px;font-size:clamp(14px,2.4vw,17px);color:#e8f1f9}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hstat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);
+  border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600}
+.hstat b{font-size:16px}
+.asof{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:16px 2px 0;color:var(--dim);font-size:13.5px}
+.asof .dot{width:8px;height:8px;border-radius:50%;background:var(--good);display:inline-block;margin-right:6px}
+.asof a{font-weight:700;text-decoration:none}
+
+/* controls */
+.controls{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);padding:14px 0 10px;margin-top:6px}
+.controls-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search{flex:1 1 200px;display:flex}
+.search input{width:100%;border:1px solid var(--border);border-radius:999px;padding:9px 16px;
+  background:var(--surface);color:var(--text);font-size:15px}
+select{border:1px solid var(--border);border-radius:999px;padding:8px 12px;background:var(--surface);color:var(--text)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;
+  padding:8px 15px;font-weight:700;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){ .pill[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)} }
+.pill.fav[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+h2.sec{font-size:clamp(21px,4vw,28px);font-weight:900;margin:34px 0 4px}
+.sec-sub{color:var(--dim);margin:0 0 14px;font-size:14.5px}
+
+/* camera wall */
+.camwall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cam{position:relative;border-radius:var(--radius);overflow:hidden;background:linear-gradient(145deg,#12365c,#0b1d33 70%);
+  aspect-ratio:16/9;border:1px solid var(--border);cursor:pointer;padding:0;text-align:left;color:#fff;width:100%}
+.cam .cam-label{position:absolute;left:12px;right:12px;bottom:10px}
+.cam .cam-label b{display:block;font-size:15.5px}
+.cam .cam-label span{font-size:12.5px;color:#c8dcee}
+.cam .live{position:absolute;top:10px;left:10px;background:#d92d20;color:#fff;font-size:11.5px;font-weight:800;
+  letter-spacing:.08em;border-radius:6px;padding:3px 8px}
+.cam .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-58%);width:52px;height:52px;border-radius:50%;
+  background:rgba(255,255,255,.92);color:#0b1d33;display:grid;place-items:center;font-size:20px;padding-left:3px}
+.cam iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+@media (max-width:380px){ .grid{grid-template-columns:1fr} .camwall{grid-template-columns:1fr} }
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{margin:0;font-size:20px;font-weight:900;line-height:1.25}
+.card .names{color:var(--dim);font-size:12.5px;margin-top:2px}
+.fav-btn{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface2);color:var(--dim);font-size:18px;cursor:pointer;line-height:1}
+.fav-btn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+.badge{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px;
+  background:var(--surface2);color:var(--dim)}
+.badge.open{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.badge.partial{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.region{font-size:12.5px;color:var(--dim);font-weight:700}
+.blurb{margin:0;color:var(--dim);font-size:14px;line-height:1.55}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;
+  background:var(--surface2);border-radius:10px;padding:10px 4px}
+.nums b{display:block;font-size:19px;font-weight:900;line-height:1.15}
+.nums b small{font-size:11px;font-weight:700;color:var(--dim)}
+.nums span{font-size:11.5px;color:var(--dim);font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:13px;color:var(--dim)}
+.meta b{color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;border:1px solid var(--border);border-radius:999px;padding:2px 9px;color:var(--dim)}
+.card-actions{display:flex;gap:8px;margin-top:auto}
+.btn{flex:1;border-radius:10px;padding:10px 12px;font-weight:800;cursor:pointer;text-align:center;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none;font-size:14.5px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:44px 16px;background:var(--surface);
+  border:1px dashed var(--border);border-radius:var(--radius)}
+
+/* photos strip */
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media (max-width:640px){ .photos{grid-template-columns:1fr} }
+.photos figure{margin:0;position:relative;border-radius:var(--radius);overflow:hidden}
+.photos img{width:100%;height:230px;object-fit:cover;display:block}
+.photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;color:#fff;font-weight:800;
+  background:linear-gradient(180deg,transparent,rgba(6,20,38,.75))}
+
+/* github section */
+.gh{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.gh h2{margin:0 0 6px;font-size:clamp(21px,4vw,28px);font-weight:900}
+.gh p{color:var(--dim);line-height:1.65;margin:6px 0}
+.gh .dl{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:900;
+  border-radius:12px;padding:13px 22px;text-decoration:none;margin:10px 0 4px;font-size:16px}
+.gh ol{margin:14px 0;padding-left:22px;line-height:1.75}
+.gh ol li{margin:8px 0}
+.gh code{background:var(--surface2);border-radius:6px;padding:1px 7px;font-size:13.5px;word-break:break-all}
+.gh pre{background:var(--navy);color:#e8f1f9;border-radius:12px;padding:14px 16px;white-space:pre-wrap;word-break:break-all;
+  font-size:13.5px;line-height:1.65;margin:10px 0}
+.gh pre code{background:none;color:inherit;padding:0}
+.copy-btn{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:9px;
+  padding:7px 14px;font-weight:800;cursor:pointer;font-size:13.5px}
+.filetree{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
+.note{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface2);font-size:14px}
+.note p{margin:4px 0;color:var(--text)}
+
+/* dialog */
+dialog{border:0;border-radius:18px;padding:0;max-width:760px;width:calc(100vw - 24px);max-height:88vh;
+  background:var(--surface);color:var(--text);box-shadow:0 24px 70px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(4,14,28,.62)}
+.dlg-in{padding:20px;overflow-y:auto;max-height:88vh}
+.dlg-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dlg-head h3{margin:0;font-size:25px;font-weight:900}
+.close-btn{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text);font-size:18px;cursor:pointer}
+.dlg h4{margin:22px 0 8px;font-size:16px;font-weight:900}
+.dlg table{width:100%;border-collapse:collapse;font-size:13.5px}
+.dlg th,.dlg td{border-bottom:1px solid var(--border);padding:7px 6px;text-align:left;vertical-align:top}
+.dlg th{color:var(--dim);font-weight:700;white-space:nowrap}
+.dlg td{word-break:break-word}
+.dlg td:nth-child(2){white-space:nowrap}
+.dlg td:nth-child(1){max-width:118px}
+@media (max-width:560px){ .dlg table{font-size:12.5px} .dlg th,.dlg td{padding:6px 3px} .dlg-in{padding:16px} }
+.diffbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0}
+.diffbar i{display:block}
+.diff-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--dim)}
+.fc{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.fc .day{background:var(--surface2);border-radius:10px;padding:8px 2px}
+.fc .dow{font-size:11.5px;color:var(--dim);font-weight:700}
+.fc .bar{height:52px;display:flex;align-items:flex-end;justify-content:center;margin:6px 0 4px}
+.fc .bar i{display:block;width:16px;border-radius:4px 4px 0 0;background:var(--ice);min-height:2px}
+.fc .cm{font-size:12.5px;font-weight:900}
+.fc .tmp{font-size:11px;color:var(--dim)}
+.camlist{display:grid;gap:10px}
+.camlist .cam{aspect-ratio:16/9}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{border:1px solid var(--border);border-radius:999px;padding:8px 14px;text-decoration:none;
+  font-weight:700;font-size:13.5px;background:var(--surface2);color:var(--text)}
+footer{color:var(--dim);font-size:13px;line-height:1.7;margin-top:36px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="assets/niseko-hero.jpg" alt="二世谷 Annupuri 雪場粉雪與纜車" />
+  <div class="hero-shade"></div>
+  <div class="hero-in">
+    <h1>日本雪場即時雪況</h1>
+    <p>北海道、東北、新潟・妙高湯澤、長野・白馬志賀共 31 座主要雪場：今日營業與纜車、官方積雪與新雪、雪票、交通、未來 7 日降雪，還有官方即時影像。</p>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="asof">
+    <span><span class="dot"></span><span id="asOfText">資料載入中…</span></span>
+    <span>雪況來源：Japan Ski Map（彙整各雪場官方報告）・天氣：Open-Meteo 模式估計</span>
+    <a href="#github">放到 GitHub Pages →</a>
+  </div>
+
+  <div class="controls" id="controls">
+    <div class="controls-row">
+      <label class="search"><input id="q" type="search" placeholder="搜尋雪場（中／日／英文）…" aria-label="搜尋雪場" /></label>
+      <select id="sort" aria-label="排序方式">
+        <option value="catalog">排序：推薦</option>
+        <option value="newSnow">24 小時新雪多</option>
+        <option value="snow">積雪深</option>
+        <option value="forecast3">未來 3 日降雪多</option>
+        <option value="ticket">雪票便宜</option>
+        <option value="temp">氣溫低</option>
+      </select>
+    </div>
+    <div class="pills" id="regionPills"></div>
+  </div>
+
+  <h2 class="sec">即時影像牆</h2>
+  <p class="sec-sub" id="camWallSub">官方直播鏡頭，點播放即看當下雪況畫面。</p>
+  <div class="camwall" id="camWall"></div>
+
+  <h2 class="sec">雪場一覽</h2>
+  <p class="sec-sub" id="gridSub"></p>
+  <div class="grid" id="grid"></div>
+
+  <div class="photos">
+    <figure><img src="assets/zao.jpg" alt="藏王溫泉雪場的樹冰" loading="lazy" /><figcaption>藏王溫泉・樹冰</figcaption></figure>
+    <figure><img src="assets/happo.jpg" alt="白馬八方尾根雪場與北阿爾卑斯山景" loading="lazy" /><figcaption>白馬八方尾根</figcaption></figure>
+  </div>
+
+  <h2 class="sec" id="github">放到 GitHub Pages 分享給朋友</h2>
+  <p class="sec-sub">這一頁就是 GitHub Pages 版：純靜態檔案，沒有後台。下載整包、推上 GitHub，朋友拿到連結就能開。</p>
+  <section class="gh">
+    <h2>下載與上架</h2>
+    <p>壓縮包內含網頁本體、初始雪況資料、每日自動更新腳本與 GitHub Actions 設定。解壓後把全部檔案放進一個公開 repo 即可。</p>
+    <a class="dl" href="assets/japan-ski-github-pages.zip" download>⬇ 下載 GitHub Pages 整包（zip）</a>
+    <p class="filetree">japan-ski/<br />
+      ├─ index.html（網頁本體）<br />
+      ├─ data.json（雪況資料，Actions 自動更新）<br />
+      ├─ assets/（照片）<br />
+      ├─ scripts/update-data.mjs（抓雪況的腳本）<br />
+      └─ .github/workflows/update-snow.yml（定時更新設定）</p>
+
+    <ol>
+      <li>在 GitHub 建立一個<strong>公開</strong> repo，例如 <code>japan-ski</code>（不要勾選自動建立 README）。</li>
+      <li>解壓 zip，在資料夾裡執行下面指令推上去（把 <code>你的帳號</code> 換成你的 GitHub 帳號）：</li>
+    </ol>
+    <pre><code id="gitCmds">git init
+git add .
+git commit -m "日本雪場即時雪況"
+git branch -M main
+git remote add origin https://github.com/你的帳號/japan-ski.git
+git push -u origin main</code></pre>
+    <button class="copy-btn" type="button" data-copy="gitCmds">複製指令</button>
+
+    <ol start="3">
+      <li>到 repo 的 <strong>Settings → Pages</strong>，Source 選 <strong>Deploy from a branch</strong>，Branch 選 <code>main</code>、資料夾選 <code>/ (root)</code>，按 Save。約一分鐘後網址就是 <code>https://你的帳號.github.io/japan-ski/</code>。</li>
+      <li>到 <strong>Settings → Actions → General → Workflow permissions</strong>，選 <strong>Read and write permissions</strong> 並 Save（讓自動更新能把新資料寫回 repo）。</li>
+      <li>到 <strong>Actions</strong> 分頁，選「更新雪況資料」按 <strong>Run workflow</strong> 手動跑一次，確認成功。之後每天日本時間 07:17、13:17、19:17 自動更新。</li>
+    </ol>
+
+    <div class="note">
+      <p><strong>更新方式：</strong>GitHub Actions 定時執行 <code>scripts/update-data.mjs</code>，抓 Japan Ski Map 彙整的各雪場官方報告與 Open-Meteo 天氣，寫回 <code>data.json</code> 並 commit；網頁開啟時讀取同目錄的 <code>data.json</code>。即時影像是官方 YouTube 直播嵌入，永遠是當下畫面。</p>
+      <p><strong>收藏：</strong>存在各自瀏覽器的本機儲存，每個人收藏自己的，不會同步，也不需要登入。</p>
+      <p><strong>費用：</strong>公開 repo 的 GitHub Pages 與 Actions 都免費。repo 若 60 天沒有任何活動，GitHub 會暫停排程，到 Actions 分頁重新啟用即可（自動 commit 本身也算活動，一般不會被停）。</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>雪況、票價與鏡頭索引整理自 <a href="https://japanskimap.com/zh-tw/" target="_blank" rel="noopener">Japan Ski Map</a>（其資料來自各雪場官方頁），氣溫、風速與降雪預報為 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> 氣象模式估計，實際狀況請以各雪場官方公告為準。季初尚未開幕或當天未發布官方報告的雪場顯示「暫無今日報告」，不以推測數字填充。</p>
+  </footer>
+</div>
+
+<dialog class="dlg" id="dlg" aria-labelledby="dlgTitle"><div class="dlg-in" id="dlgIn"></div></dialog>
+
+<script>
+"use strict";
+var CATALOG = [
+ {
+  "slug": "niseko-united",
+  "name": "二世谷聯合",
+  "nameEn": "Niseko United",
+  "nameJa": "ニセコユナイテッド",
+  "region": "北海道",
+  "prefecture": "北海道",
+  "lat": 42.86,
+  "lon": 140.7,
+  "tags": [
+   "粉雪",
+   "國際度假村",
+   "夜滑",
+   "春滑"
+  ],
+  "blurb": "四座雪場一票通用，Annupuri 一帶粉雪與溫泉兼具。"
+ },
+ {
+  "slug": "rusutsu",
+  "name": "留壽都",
+  "nameEn": "Rusutsu Resort",
+  "nameJa": "ルスツリゾート",
+  "region": "北海道",
+  "prefecture": "北海道",
+  "lat": 42.75,
+  "lon": 140.9,
+  "tags": [
+   "粉雪",
+   "家庭",
+   "樹林"
+  ],
+  "blurb": "三座山頭、雪道寬闊，樹林粉雪是招牌。"
+ },
+ {
+  "slug": "kiroro",
+  "name": "Kiroro",
+  "nameEn": "Kiroro Snow World",
+  "nameJa": "キロロ",
+  "region": "北海道",
+  "prefecture": "北海道",
+  "lat": 43.07,
+  "lon": 140.99,
+  "tags": [
+   "粉雪",
+   "降雪量大"
+  ],
+  "blurb": "北海道降雪量名列前茅，季初就常有深積雪。"
+ },
+ {
+  "slug": "furano",
+  "name": "富良野",
+  "nameEn": "Furano Ski Resort",
+  "nameJa": "富良野スキー場",
+  "region": "北海道",
+  "prefecture": "北海道",
+  "lat": 43.33,
+  "lon": 142.33,
+  "tags": [
+   "乾粉雪",
+   "晴天率高"
+  ],
+  "blurb": "內陸乾粉雪、晴天多，雪面品質穩定。"
+ },
+ {
+  "slug": "tomamu",
+  "name": "星野 TOMAMU",
+  "nameEn": "Hoshino Resorts TOMAMU",
+  "nameJa": "星野リゾート トマム",
+  "region": "北海道",
+  "prefecture": "北海道",
+  "lat": 43.06,
+  "lon": 142.62,
+  "tags": [
+   "度假村",
+   "家庭",
+   "霧冰平台"
+  ],
+  "blurb": "度假村型雪場，設施集中，適合家庭同行。"
+ },
+ {
+  "slug": "sapporo-teine",
+  "name": "札幌手稻",
+  "nameEn": "Sapporo Teine",
+  "nameJa": "サッポロテイネ",
+  "region": "北海道",
+  "prefecture": "北海道",
+  "lat": 43.08,
+  "lon": 141.2,
+  "tags": [
+   "市區近",
+   "海景"
+  ],
+  "blurb": "札幌市區出發約 40 分，山頂可望石狩灣。"
+ },
+ {
+  "slug": "sapporo-kokusai",
+  "name": "札幌國際",
+  "nameEn": "Sapporo Kokusai",
+  "nameJa": "札幌国際スキー場",
+  "region": "北海道",
+  "prefecture": "北海道",
+  "lat": 43.07,
+  "lon": 141.08,
+  "tags": [
+   "粉雪",
+   "市區近"
+  ],
+  "blurb": "定山溪溫泉旁，降雪量大、雪季長。"
+ },
+ {
+  "slug": "kamui",
+  "name": "Kamui Ski Links",
+  "nameEn": "Kamui Ski Links",
+  "nameJa": "カムイスキーリンクス",
+  "region": "北海道",
+  "prefecture": "北海道",
+  "lat": 43.77,
+  "lon": 142.35,
+  "tags": [
+   "乾粉雪",
+   "在地感"
+  ],
+  "blurb": "旭川近郊，乾粉雪與寬雪道，價格相對親民。"
+ },
+ {
+  "slug": "appi",
+  "name": "安比高原",
+  "nameEn": "Appi Kogen",
+  "nameJa": "安比高原スキー場",
+  "region": "東北",
+  "prefecture": "岩手",
+  "lat": 40.0,
+  "lon": 141.0,
+  "tags": [
+   "度假村",
+   "粉雪",
+   "樹林"
+  ],
+  "blurb": "東北最大級度假村型雪場，雪道規劃完整。"
+ },
+ {
+  "slug": "zao-onsen",
+  "name": "藏王溫泉",
+  "nameEn": "Zao Onsen",
+  "nameJa": "蔵王温泉スキー場",
+  "region": "東北",
+  "prefecture": "山形",
+  "lat": 38.17,
+  "lon": 140.4,
+  "tags": [
+   "樹冰",
+   "溫泉",
+   "長雪道"
+  ],
+  "blurb": "樹冰（雪怪）與溫泉街，10 公里級長距離雪道。"
+ },
+ {
+  "slug": "geto-kogen",
+  "name": "夏油高原",
+  "nameEn": "Geto Kogen",
+  "nameJa": "夏油高原スキー場",
+  "region": "東北",
+  "prefecture": "岩手",
+  "lat": 39.25,
+  "lon": 140.93,
+  "tags": [
+   "粉雪",
+   "樹林",
+   "降雪量大"
+  ],
+  "blurb": "豪雪地帶，樹林粉雪區規劃完善。"
+ },
+ {
+  "slug": "hakkoda",
+  "name": "八甲田",
+  "nameEn": "Hakkoda",
+  "nameJa": "八甲田スキー場",
+  "region": "東北",
+  "prefecture": "青森",
+  "lat": 40.66,
+  "lon": 140.85,
+  "tags": [
+   "樹冰",
+   "野雪",
+   "纜車"
+  ],
+  "blurb": "纜車直達樹冰原，野雪氛圍濃厚。"
+ },
+ {
+  "slug": "nekoma",
+  "name": "貓魔",
+  "nameEn": "Nekoma Mountain",
+  "nameJa": "ネコマ マウンテン",
+  "region": "東北",
+  "prefecture": "福島",
+  "lat": 37.63,
+  "lon": 140.02,
+  "tags": [
+   "粉雪",
+   "南北兩區"
+  ],
+  "blurb": "磐梯山南北兩區相連，雪質細膩。"
+ },
+ {
+  "slug": "grandeco",
+  "name": "Grandeco",
+  "nameEn": "Grandeco Snow Resort",
+  "nameJa": "グランデコスノーリゾート",
+  "region": "東北",
+  "prefecture": "福島",
+  "lat": 37.68,
+  "lon": 140.03,
+  "tags": [
+   "粉雪",
+   "初學友善"
+  ],
+  "blurb": "裏磐梯高原，緩坡多、雪質好。"
+ },
+ {
+  "slug": "shizukuishi",
+  "name": "雫石",
+  "nameEn": "Shizukuishi Ski Resort",
+  "nameJa": "雫石スキー場",
+  "region": "東北",
+  "prefecture": "岩手",
+  "lat": 39.7,
+  "lon": 140.97,
+  "tags": [
+   "粉雪",
+   "度假村"
+  ],
+  "blurb": "盛岡近郊，Prince 度假村配套完整。"
+ },
+ {
+  "slug": "gala-yuzawa",
+  "name": "GALA 湯澤",
+  "nameEn": "GALA Yuzawa",
+  "nameJa": "GALA湯沢スキー場",
+  "region": "新潟・妙高湯澤",
+  "prefecture": "新潟",
+  "lat": 36.95,
+  "lon": 138.8,
+  "tags": [
+   "新幹線直達",
+   "一日來回"
+  ],
+  "blurb": "新幹線車站直通雪場，東京出發最快約 71 分。"
+ },
+ {
+  "slug": "naeba",
+  "name": "苗場",
+  "nameEn": "Naeba Ski Resort",
+  "nameJa": "苗場スキー場",
+  "region": "新潟・妙高湯澤",
+  "prefecture": "新潟",
+  "lat": 36.79,
+  "lon": 138.78,
+  "tags": [
+   "度假村",
+   "夜滑",
+   "家庭"
+  ],
+  "blurb": "Prince 大型度假村，雪道與設施一應俱全。"
+ },
+ {
+  "slug": "kagura",
+  "name": "神樂",
+  "nameEn": "Kagura Ski Resort",
+  "nameJa": "かぐらスキー場",
+  "region": "新潟・妙高湯澤",
+  "prefecture": "新潟",
+  "lat": 36.89,
+  "lon": 138.73,
+  "tags": [
+   "春滑",
+   "粉雪",
+   "雪季長"
+  ],
+  "blurb": "標高高、雪季長，春滑熱門選擇。"
+ },
+ {
+  "slug": "ishiuchi-maruyama",
+  "name": "石打丸山",
+  "nameEn": "Ishiuchi Maruyama",
+  "nameJa": "石打丸山スキー場",
+  "region": "新潟・妙高湯澤",
+  "prefecture": "新潟",
+  "lat": 36.98,
+  "lon": 138.81,
+  "tags": [
+   "夜滑",
+   "景觀",
+   "初學友善"
+  ],
+  "blurb": "湯澤高原景觀與夜滑，雪道寬敞。"
+ },
+ {
+  "slug": "lotte-arai",
+  "name": "樂天新井",
+  "nameEn": "Lotte Arai Resort",
+  "nameJa": "ロッテアライリゾート",
+  "region": "新潟・妙高湯澤",
+  "prefecture": "新潟",
+  "lat": 36.99,
+  "lon": 138.18,
+  "tags": [
+   "粉雪",
+   "野雪區",
+   "度假村"
+  ],
+  "blurb": "妙高豪雪＋大面積非壓雪區，粉雪愛好者聖地。"
+ },
+ {
+  "slug": "akakura-onsen",
+  "name": "赤倉溫泉",
+  "nameEn": "Akakura Onsen",
+  "nameJa": "赤倉温泉スキー場",
+  "region": "新潟・妙高湯澤",
+  "prefecture": "新潟",
+  "lat": 36.9,
+  "lon": 138.18,
+  "tags": [
+   "溫泉",
+   "初學友善"
+  ],
+  "blurb": "妙高溫泉街旁，緩坡多、氣氛悠閒。"
+ },
+ {
+  "slug": "myoko-suginohara",
+  "name": "妙高杉之原",
+  "nameEn": "Myoko Suginohara",
+  "nameJa": "妙高杉ノ原スキー場",
+  "region": "新潟・妙高湯澤",
+  "prefecture": "新潟",
+  "lat": 36.88,
+  "lon": 138.15,
+  "tags": [
+   "長雪道",
+   "粉雪"
+  ],
+  "blurb": "8.5 公里長距離雪道，妙高山麓寬闊雪面。"
+ },
+ {
+  "slug": "shiga-kogen",
+  "name": "志賀高原",
+  "nameEn": "Shiga Kogen",
+  "nameJa": "志賀高原スキー場",
+  "region": "長野・白馬志賀",
+  "prefecture": "長野",
+  "lat": 36.72,
+  "lon": 138.5,
+  "tags": [
+   "大規模",
+   "春滑",
+   "雪季長"
+  ],
+  "blurb": "日本最大級聯合雪場，標高高、雪質乾。"
+ },
+ {
+  "slug": "nozawa-onsen",
+  "name": "野澤溫泉",
+  "nameEn": "Nozawa Onsen",
+  "nameJa": "野沢温泉スキー場",
+  "region": "長野・白馬志賀",
+  "prefecture": "長野",
+  "lat": 36.92,
+  "lon": 138.44,
+  "tags": [
+   "溫泉村",
+   "粉雪",
+   "長雪道"
+  ],
+  "blurb": "溫泉街與雪場一體，10 公里下山雪道有名。"
+ },
+ {
+  "slug": "happo-one",
+  "name": "白馬八方尾根",
+  "nameEn": "Hakuba Happo-One",
+  "nameJa": "白馬八方尾根スキー場",
+  "region": "長野・白馬志賀",
+  "prefecture": "長野",
+  "lat": 36.7,
+  "lon": 137.86,
+  "tags": [
+   "陡坡",
+   "奧運雪場",
+   "北阿爾卑斯"
+  ],
+  "blurb": "長野奧運主場，陡坡與北阿爾卑斯景觀。"
+ },
+ {
+  "slug": "hakuba-goryu",
+  "name": "白馬五龍",
+  "nameEn": "Hakuba Goryu",
+  "nameJa": "白馬五竜スキー場",
+  "region": "長野・白馬志賀",
+  "prefecture": "長野",
+  "lat": 36.66,
+  "lon": 137.82,
+  "tags": [
+   "夜滑",
+   "初學友善"
+  ],
+  "blurb": "與 Hakuba47 相連，夜滑與寬雪道。"
+ },
+ {
+  "slug": "tsugaike",
+  "name": "栂池高原",
+  "nameEn": "Tsugaike Mountain Resort",
+  "nameJa": "栂池高原スキー場",
+  "region": "長野・白馬志賀",
+  "prefecture": "長野",
+  "lat": 36.75,
+  "lon": 137.87,
+  "tags": [
+   "初學友善",
+   "寬雪道",
+   "粉雪"
+  ],
+  "blurb": "白馬最大緩坡面，新手與家庭首選。"
+ },
+ {
+  "slug": "hakuba-iwatake",
+  "name": "白馬岩岳",
+  "nameEn": "Hakuba Iwatake",
+  "nameJa": "白馬岩岳スノーフィールド",
+  "region": "長野・白馬志賀",
+  "prefecture": "長野",
+  "lat": 36.71,
+  "lon": 137.83,
+  "tags": [
+   "景觀",
+   "360度展望"
+  ],
+  "blurb": "山頂展望台與全方位雪道，景觀一流。"
+ },
+ {
+  "slug": "karuizawa",
+  "name": "輕井澤王子",
+  "nameEn": "Karuizawa Prince Hotel Ski Resort",
+  "nameJa": "軽井沢プリンスホテルスキー場",
+  "region": "長野・白馬志賀",
+  "prefecture": "長野",
+  "lat": 36.34,
+  "lon": 138.63,
+  "tags": [
+   "初學友善",
+   "購物",
+   "人工雪"
+  ],
+  "blurb": "車站旁、Outlet 相鄰，人工雪季初即開。"
+ },
+ {
+  "slug": "sugadaira",
+  "name": "菅平高原",
+  "nameEn": "Sugadaira Kogen",
+  "nameJa": "菅平高原スノーリゾート",
+  "region": "長野・白馬志賀",
+  "prefecture": "長野",
+  "lat": 36.54,
+  "lon": 138.32,
+  "tags": [
+   "初學友善",
+   "晴天率高"
+  ],
+  "blurb": "高原緩坡、晴天多，適合練習基本功。"
+ },
+ {
+  "slug": "madarao",
+  "name": "斑尾高原",
+  "nameEn": "Madarao Mountain Resort",
+  "nameJa": "斑尾高原スキー場",
+  "region": "長野・白馬志賀",
+  "prefecture": "長野",
+  "lat": 36.85,
+  "lon": 138.29,
+  "tags": [
+   "樹林粉雪",
+   "非壓雪"
+  ],
+  "blurb": "樹林與非壓雪區比例高，粉雪日極受歡迎。"
+ }
+];
+var SNAPSHOT = {
+ "asOf": "2026-12-17T12:26:30.593Z",
+ "source": "Japan Ski Map（彙整各雪場官方報告）+ Open-Meteo",
+ "resorts": {
+  "niseko-united": {
+   "state": "部分營業",
+   "liftsOpen": 13,
+   "liftsTotal": 27,
+   "runsOpen": 31,
+   "runsTotal": 82,
+   "snowTopCm": 160,
+   "snowBaseCm": 70,
+   "snowText": null,
+   "newSnowCm": 0,
+   "reportedAt": "12/17 07:19",
+   "officialReportUrl": "https://www.niseko.ne.jp/en/niseko-lift-status/",
+   "subAreas": [
+    {
+     "name": "二世谷 比羅夫（Grand Hirafu）",
+     "state": "今日未營業",
+     "liftsOpen": 0,
+     "liftsTotal": 9,
+     "runsOpen": 14,
+     "runsTotal": 42,
+     "snowTopCm": 160,
+     "snowBaseCm": 50,
+     "snowText": "山頂 160 cm、山腳 50 cm",
+     "newSnowCm": 0,
+     "reportedAt": "12/17 07:19",
+     "officialReportUrl": "https://www.niseko.ne.jp/en/niseko-lift-status/"
+    },
+    {
+     "name": "二世谷 花園（Hanazono）",
+     "state": "部分營業",
+     "liftsOpen": 4,
+     "liftsTotal": 4,
+     "runsOpen": 9,
+     "runsTotal": 12,
+     "snowTopCm": 105,
+     "snowBaseCm": 65,
+     "snowText": "山頂 105 cm、山腳 65 cm",
+     "newSnowCm": 0,
+     "reportedAt": "12/17 07:52",
+     "officialReportUrl": "https://www.niseko.ne.jp/en/niseko-lift-status/"
+    },
+    {
+     "name": "二世古村（Niseko Village）",
+     "state": "部分營業",
+     "liftsOpen": 5,
+     "liftsTotal": 8,
+     "runsOpen": 8,
+     "runsTotal": 28,
+     "snowTopCm": 70,
+     "snowBaseCm": 63,
+     "snowText": "山頂 70 cm、山腳 63 cm",
+     "newSnowCm": 0,
+     "reportedAt": "12/17 06:57",
+     "officialReportUrl": "https://www.niseko.ne.jp/en/niseko-lift-status/"
+    },
+    {
+     "name": "二世谷 安努普利（Annupuri）",
+     "state": "部分營業",
+     "liftsOpen": 4,
+     "liftsTotal": 6,
+     "runsOpen": null,
+     "runsTotal": null,
+     "snowTopCm": 80,
+     "snowBaseCm": 70,
+     "snowText": "山頂 80 cm、山腳 70 cm",
+     "newSnowCm": 0,
+     "reportedAt": "12/17 06:56",
+     "officialReportUrl": "https://www.niseko.ne.jp/en/niseko-lift-status/"
+    }
+   ],
+   "ticketYen": 12600,
+   "ticketNote": "官網定價・一般期",
+   "runCount": null,
+   "liftCount": null,
+   "pisteKm": null,
+   "difficulty": null,
+   "access": "新千歲機場直達巴士約 2.5 小時，¥6,000，要預約",
+   "officialSite": "https://www.niseko.ne.jp/en/",
+   "cams": [
+    {
+     "id": "rohRIUyUQHU",
+     "title": "比羅夫（Grand Hirafu）Ace Hill"
+    },
+    {
+     "id": "taDZzy8yMTw",
+     "title": "比羅夫（Grand Hirafu）Mountain Center"
+    },
+    {
+     "id": "1ksmiy6EsDo",
+     "title": "花園（Hanazono）"
+    },
+    {
+     "id": "w1BuUCVYdsQ",
+     "title": "二世古村（Niseko Village）纜車"
+    },
+    {
+     "id": "WMAL8MGGnRg",
+     "title": "二世古村（Niseko Village）Green Leaf"
+    },
+    {
+     "id": "z4xJYd7931A",
+     "title": "安努普利（Annupuri）"
+    }
+   ],
+   "officialCamUrl": "https://www.niseko.ne.jp/ja/livecamera",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/niseko-united/",
+   "tempC": 0.6,
+   "windKmh": 2.6,
+   "weatherCode": 75,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 2,
+     "tMax": 3.2,
+     "tMin": -12.9
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 9.9,
+     "tMax": 0.8,
+     "tMin": -7.6
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 3.6,
+     "tMax": -7,
+     "tMin": -10.6
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 1.2,
+     "tMax": -7.2,
+     "tMin": -10.8
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 1.2,
+     "tMax": -4.2,
+     "tMin": -10.4
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0.1,
+     "tMax": -1.9,
+     "tMin": -15
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0.1,
+     "tMax": 1.4,
+     "tMin": -15.9
+    }
+   ],
+   "pastSnowCm": 1.5
+  },
+  "rusutsu": {
+   "state": "部分營業",
+   "liftsOpen": 10,
+   "liftsTotal": 18,
+   "runsOpen": 32,
+   "runsTotal": 60,
+   "snowTopCm": 35,
+   "snowBaseCm": null,
+   "snowText": "West 山 25 cm、East 山 25 cm、Isola 山 35 cm",
+   "newSnowCm": null,
+   "reportedAt": "12/17 09:22",
+   "officialReportUrl": "https://rusutsu.com/lift-and-trail-status/",
+   "subAreas": [
+    {
+     "name": "留壽都",
+     "state": "部分營業",
+     "liftsOpen": 10,
+     "liftsTotal": 18,
+     "runsOpen": 32,
+     "runsTotal": 60,
+     "snowTopCm": 35,
+     "snowBaseCm": null,
+     "snowText": "West 山 25 cm、East 山 25 cm、Isola 山 35 cm",
+     "newSnowCm": null,
+     "reportedAt": "12/17 09:22",
+     "officialReportUrl": "https://rusutsu.com/lift-and-trail-status/"
+    }
+   ],
+   "ticketYen": 16700,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": 37,
+   "liftCount": 14,
+   "pisteKm": 39.1,
+   "difficulty": null,
+   "access": "新千歲機場搭 BIGRUNS 巴士約 120 分，網路 ¥5,000，要預約",
+   "officialSite": "https://rusutsu.com/",
+   "cams": [],
+   "officialCamUrl": "https://rusutsu.com/live-mountain-cams/",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/rusutsu/",
+   "tempC": 0.5,
+   "windKmh": 2.7,
+   "weatherCode": 85,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0.7,
+     "tMax": 2.3,
+     "tMin": -13.7
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 5.7,
+     "tMax": 0.5,
+     "tMin": -7.3
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 2,
+     "tMax": -7,
+     "tMin": -10.4
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 0.5,
+     "tMax": -7.6,
+     "tMin": -12.4
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 0,
+     "tMax": -4.8,
+     "tMin": -14.6
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": -2.4,
+     "tMin": -13.4
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0.4,
+     "tMax": 1.7,
+     "tMin": -14.6
+    }
+   ],
+   "pastSnowCm": 0.2
+  },
+  "kiroro": {
+   "state": "部分營業",
+   "liftsOpen": 8,
+   "liftsTotal": 9,
+   "runsOpen": 19,
+   "runsTotal": 24,
+   "snowTopCm": 210,
+   "snowBaseCm": 90,
+   "snowText": "山頂 210 cm、山腳 90 cm",
+   "newSnowCm": 0,
+   "reportedAt": "12/17 07:37",
+   "officialReportUrl": "https://www.kiroro.co.jp/dashboard/",
+   "subAreas": [
+    {
+     "name": "Kiroro",
+     "state": "部分營業",
+     "liftsOpen": 8,
+     "liftsTotal": 9,
+     "runsOpen": 19,
+     "runsTotal": 24,
+     "snowTopCm": 210,
+     "snowBaseCm": 90,
+     "snowText": "山頂 210 cm、山腳 90 cm",
+     "newSnowCm": 0,
+     "reportedAt": "12/17 07:37",
+     "officialReportUrl": "https://www.kiroro.co.jp/dashboard/"
+    }
+   ],
+   "ticketYen": 9200,
+   "ticketNote": "官網定價・高季，非線上早鳥價",
+   "runCount": 23,
+   "liftCount": 9,
+   "pisteKm": 34.4,
+   "difficulty": {
+    "beginner": 26,
+    "intermediate": 35,
+    "advanced": 39
+   },
+   "access": "札幌直達 Kiroro・Sapporo Liner，成人 ¥2,800，要預約",
+   "officialSite": "https://www.kiroro.co.jp/snowworld/",
+   "cams": [
+    {
+     "id": "q96NwhD6Lrw",
+     "title": "山麓基地（Base Area）"
+    },
+    {
+     "id": "qtU23CdE7mU",
+     "title": "朝里山頂（Asari）"
+    },
+    {
+     "id": "RVblxnP4Ry8",
+     "title": "長峰區（Nagamine）"
+    },
+    {
+     "id": "Y3bXHw8TA2o",
+     "title": "積雪觀測鏡頭"
+    }
+   ],
+   "officialCamUrl": "https://www.kiroro.co.jp/ja/livecamera/",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/kiroro/",
+   "tempC": -0.5,
+   "windKmh": 2.1,
+   "weatherCode": 73,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 1.1,
+     "tMax": 2.2,
+     "tMin": -7.6
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 6.6,
+     "tMax": -0.6,
+     "tMin": -8.6
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 1.6,
+     "tMax": -8.1,
+     "tMin": -12
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 0.1,
+     "tMax": -8.7,
+     "tMin": -12.2
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 1.1,
+     "tMax": -6,
+     "tMin": -11.7
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": -3.2,
+     "tMin": -10.3
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 1.8,
+     "tMin": -11
+    }
+   ],
+   "pastSnowCm": 6.4
+  },
+  "furano": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": "https://www.princehotels.co.jp/ski/furano/informations/snowreport",
+   "subAreas": [
+    {
+     "name": "富良野",
+     "state": null,
+     "liftsOpen": null,
+     "liftsTotal": null,
+     "runsOpen": null,
+     "runsTotal": null,
+     "snowTopCm": null,
+     "snowBaseCm": null,
+     "snowText": null,
+     "newSnowCm": null,
+     "reportedAt": null,
+     "officialReportUrl": "https://www.princehotels.co.jp/ski/furano/informations/snowreport"
+    }
+   ],
+   "ticketYen": 9000,
+   "ticketNote": "官網定價・一般期，非線上早鳥價",
+   "runCount": 27,
+   "liftCount": 9,
+   "pisteKm": 23.6,
+   "difficulty": {
+    "beginner": 41,
+    "intermediate": 37,
+    "advanced": 22
+   },
+   "access": "從札幌搭 JR 約 183 分，或高速巴士約 180 分；再搭 Lavender Bus 17 分",
+   "officialSite": "https://www.princehotels.com/en/ski/furano/",
+   "cams": [],
+   "officialCamUrl": "https://www.princehotels.co.jp/ski/furano/livecamera/",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/furano/",
+   "tempC": -4.6,
+   "windKmh": 1.5,
+   "weatherCode": 71,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 1.8,
+     "tMax": -0.9,
+     "tMin": -15
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 6.9,
+     "tMax": -2.5,
+     "tMin": -10.7
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 5,
+     "tMax": -10.8,
+     "tMin": -15
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 0.8,
+     "tMax": -11.2,
+     "tMin": -16.7
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 0.1,
+     "tMax": -7.1,
+     "tMin": -18.3
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0.7,
+     "tMax": -5.6,
+     "tMin": -16.6
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0.1,
+     "tMax": -1.8,
+     "tMin": -17.7
+    }
+   ],
+   "pastSnowCm": 1.6
+  },
+  "tomamu": {
+   "state": "部分營業",
+   "liftsOpen": 5,
+   "liftsTotal": 6,
+   "runsOpen": 25,
+   "runsTotal": 29,
+   "snowTopCm": 61,
+   "snowBaseCm": 37,
+   "snowText": "山頂 61 cm、山腳 37 cm",
+   "newSnowCm": null,
+   "reportedAt": "12/17 09:17",
+   "officialReportUrl": "https://www.snowtomamu.jp/winter/ski/ski-slope/condition/",
+   "subAreas": [
+    {
+     "name": "星野 TOMAMU",
+     "state": "部分營業",
+     "liftsOpen": 5,
+     "liftsTotal": 6,
+     "runsOpen": 25,
+     "runsTotal": 29,
+     "snowTopCm": 61,
+     "snowBaseCm": 37,
+     "snowText": "山頂 61 cm、山腳 37 cm",
+     "newSnowCm": null,
+     "reportedAt": "12/17 09:17",
+     "officialReportUrl": "https://www.snowtomamu.jp/winter/ski/ski-slope/condition/"
+    }
+   ],
+   "ticketYen": 5000,
+   "ticketNote": "官網定價・初滑期，非線上早鳥價",
+   "runCount": 29,
+   "liftCount": 6,
+   "pisteKm": 21.5,
+   "difficulty": null,
+   "access": "JR 特急到トマム站（全車指定席）",
+   "officialSite": "https://www.snowtomamu.jp/winter/ski/",
+   "cams": [],
+   "officialCamUrl": null,
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/tomamu/",
+   "tempC": -2.8,
+   "windKmh": 3.2,
+   "weatherCode": 71,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 1.9,
+     "tMax": -0.2,
+     "tMin": -9.8
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 4.6,
+     "tMax": -0.4,
+     "tMin": -8.2
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 3.4,
+     "tMax": -8.2,
+     "tMin": -11.9
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 0.8,
+     "tMax": -9.4,
+     "tMin": -14.9
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 0,
+     "tMax": -5.2,
+     "tMin": -17.3
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": -4.1,
+     "tMin": -12.1
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0.1,
+     "tMax": -0.3,
+     "tMin": -12.6
+    }
+   ],
+   "pastSnowCm": 0.2
+  },
+  "sapporo-teine": {
+   "state": "部分營業",
+   "liftsOpen": 6,
+   "liftsTotal": 9,
+   "runsOpen": 9,
+   "runsTotal": 15,
+   "snowTopCm": 180,
+   "snowBaseCm": 130,
+   "snowText": "山頂 180 cm、山腳 130 cm",
+   "newSnowCm": 0,
+   "reportedAt": "12/17 08:50",
+   "officialReportUrl": "https://sapporo-teine.com/snow/gelande-report",
+   "subAreas": [
+    {
+     "name": "札幌手稻",
+     "state": "部分營業",
+     "liftsOpen": 6,
+     "liftsTotal": 9,
+     "runsOpen": 9,
+     "runsTotal": 15,
+     "snowTopCm": 180,
+     "snowBaseCm": 130,
+     "snowText": "山頂 180 cm、山腳 130 cm",
+     "newSnowCm": 0,
+     "reportedAt": "12/17 08:50",
+     "officialReportUrl": "https://sapporo-teine.com/snow/gelande-report"
+    }
+   ],
+   "ticketYen": 9400,
+   "ticketNote": "官網定價・開幕期，非線上早鳥價",
+   "runCount": 15,
+   "liftCount": 9,
+   "pisteKm": 16.4,
+   "difficulty": {
+    "beginner": 47,
+    "intermediate": 27,
+    "advanced": 27
+   },
+   "access": "搭 JR 到手稻站（最短 11 分），再搭ていね山線巴士，到 Teine Olympia 16 分、¥1,000",
+   "officialSite": "https://sapporo-teine.com/snow/",
+   "cams": [
+    {
+     "id": "E1HhzY5UYAc",
+     "title": "Highland 區山頂"
+    },
+    {
+     "id": "xDwEdlGaE8U",
+     "title": "Olympia 區白樺雪道（Shirakaba）"
+    }
+   ],
+   "officialCamUrl": "https://sapporo-teine.com/snow/gelande-report",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/sapporo-teine/",
+   "tempC": -1,
+   "windKmh": 0.4,
+   "weatherCode": 71,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 1.1,
+     "tMax": 1.2,
+     "tMin": -8.9
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 7.4,
+     "tMax": -0.9,
+     "tMin": -10.8
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 1.7,
+     "tMax": -9.9,
+     "tMin": -14.3
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 0,
+     "tMax": -10.4,
+     "tMin": -14.8
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 1,
+     "tMax": -6,
+     "tMin": -14.1
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0.3,
+     "tMax": -3.4,
+     "tMin": -12.8
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 0,
+     "tMin": -11.7
+    }
+   ],
+   "pastSnowCm": 6.4
+  },
+  "sapporo-kokusai": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": 7000,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": 7,
+   "liftCount": 4,
+   "pisteKm": 11.6,
+   "difficulty": {
+    "beginner": 29,
+    "intermediate": 43,
+    "advanced": 29
+   },
+   "access": "札幌站搭滑雪巴士 1 小時 37 分，單程 ¥2,200，需預約",
+   "officialSite": "https://www.sapporo-kokusai.jp/",
+   "cams": [
+    {
+     "id": "CwctgpN64hc",
+     "title": "山麓"
+    },
+    {
+     "id": "4SIMlMa3Cvo",
+     "title": "24 小時降雪量"
+    }
+   ],
+   "officialCamUrl": "https://www.sapporo-kokusai.jp/live.php",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/sapporo-kokusai/",
+   "tempC": -0.8,
+   "windKmh": 1.8,
+   "weatherCode": 73,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 1.7,
+     "tMax": 1.9,
+     "tMin": -7.8
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 8.6,
+     "tMax": -1.4,
+     "tMin": -10.6
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 2.3,
+     "tMax": -9.8,
+     "tMin": -13.9
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 0.2,
+     "tMax": -10.2,
+     "tMin": -14.4
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 1.6,
+     "tMax": -7.2,
+     "tMin": -14.5
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0.5,
+     "tMax": -4.4,
+     "tMin": -11.5
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0.1,
+     "tMax": 0.6,
+     "tMin": -10.5
+    }
+   ],
+   "pastSnowCm": 8.5
+  },
+  "kamui": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": 5300,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": 26,
+   "liftCount": null,
+   "pisteKm": null,
+   "difficulty": null,
+   "access": "旭川站搭道北巴士 455 號「Santa Links」約 40 分，成人單程 ¥1,000",
+   "officialSite": "https://www.kamui-skilinks.com/",
+   "cams": [],
+   "officialCamUrl": "https://www.kamui-skilinks.com/",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/kamui/",
+   "tempC": -1.7,
+   "windKmh": 2,
+   "weatherCode": 71,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 1.3,
+     "tMax": 0.8,
+     "tMin": -8.3
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 4.2,
+     "tMax": 1.2,
+     "tMin": -5.6
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 2,
+     "tMax": -5.7,
+     "tMin": -10
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 1.3,
+     "tMax": -8.7,
+     "tMin": -15.4
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 0.6,
+     "tMax": -3.2,
+     "tMin": -15.2
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0.1,
+     "tMax": -1.5,
+     "tMin": -13.7
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0.1,
+     "tMax": 0.7,
+     "tMin": -14.8
+    }
+   ],
+   "pastSnowCm": 0.3
+  },
+  "appi": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": 20,
+   "snowBaseCm": null,
+   "snowText": "20 cm",
+   "newSnowCm": 0,
+   "reportedAt": "12/17 11:00",
+   "officialReportUrl": "https://www.appi.co.jp/snow-mountain-resort/info/",
+   "subAreas": [
+    {
+     "name": "安比高原",
+     "state": null,
+     "liftsOpen": null,
+     "liftsTotal": null,
+     "runsOpen": null,
+     "runsTotal": null,
+     "snowTopCm": 20,
+     "snowBaseCm": null,
+     "snowText": "20 cm",
+     "newSnowCm": 0,
+     "reportedAt": "12/17 11:00",
+     "officialReportUrl": "https://www.appi.co.jp/snow-mountain-resort/info/"
+    }
+   ],
+   "ticketYen": 4900,
+   "ticketNote": "官網定價・開幕期，非線上早鳥價",
+   "runCount": 21,
+   "liftCount": 6,
+   "pisteKm": 43.1,
+   "difficulty": {
+    "beginner": 30,
+    "intermediate": 40,
+    "advanced": 30
+   },
+   "access": "盛岡搭 JR 花輪線到安比高原站約 60 分；盛岡有路線巴士 ¥1,650，免預約",
+   "officialSite": "https://www.appi.co.jp/snow-mountain-resort/",
+   "cams": [],
+   "officialCamUrl": null,
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/appi/",
+   "tempC": 2.9,
+   "windKmh": 2.9,
+   "weatherCode": 51,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 3.5,
+     "tMin": -5.2
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0.7,
+     "tMax": 3.7,
+     "tMin": -2.5
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 1.1,
+     "tMax": -1.7,
+     "tMin": -4.8
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 0.4,
+     "tMax": -3.1,
+     "tMin": -6.5
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 0.4,
+     "tMax": 0.7,
+     "tMin": -7.6
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0.2,
+     "tMax": 2.5,
+     "tMin": -5.5
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 6.2,
+     "tMin": -5.4
+    }
+   ],
+   "pastSnowCm": 0.5
+  },
+  "zao-onsen": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": null,
+   "ticketNote": null,
+   "runCount": null,
+   "liftCount": null,
+   "pisteKm": null,
+   "difficulty": null,
+   "access": "JR 山形站搭巴士，約 40 分",
+   "officialSite": "https://zaomountainresort.com/",
+   "cams": [
+    {
+     "id": "416KwGEjTK4",
+     "title": "中央雪道（Chuo）"
+    },
+    {
+     "id": "RHfXwQ-rF24",
+     "title": "橫倉雪道（Yokokura）"
+    },
+    {
+     "id": "D4YiBKIsZVA",
+     "title": "JUPEER 雪道"
+    },
+    {
+     "id": "G-wKM6Dw3kA",
+     "title": "藏王 Sunrise 雪道"
+    },
+    {
+     "id": "rpHUbj-7pR0",
+     "title": "樹冰高原站（Juhyo Kogen）"
+    },
+    {
+     "id": "Rs4CcR79sWA",
+     "title": "藏王纜車停車場"
+    },
+    {
+     "id": "1vhtYFrjxBw",
+     "title": "中央纜車第一停車場"
+    },
+    {
+     "id": "DnrgCsF1nAM",
+     "title": "上之台第一停車場（Uwanodai）"
+    }
+   ],
+   "officialCamUrl": "https://zaomountainresort.com/live-camera/",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/zao-onsen/",
+   "tempC": 5.3,
+   "windKmh": 9.3,
+   "weatherCode": 53,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 6.7,
+     "tMin": -3.1
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 5,
+     "tMax": 4.1,
+     "tMin": -2.3
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 5.6,
+     "tMax": -1.5,
+     "tMin": -4.4
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 5.6,
+     "tMax": -2.8,
+     "tMin": -9.5
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 6.7,
+     "tMax": -2.6,
+     "tMin": -9.5
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 2,
+     "tMin": -10
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 5,
+     "tMin": -5.6
+    }
+   ],
+   "pastSnowCm": 5
+  },
+  "geto-kogen": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": 6900,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": 14,
+   "liftCount": 5,
+   "pisteKm": 14.1,
+   "difficulty": null,
+   "access": "新幹線到北上站，轉接駁巴士",
+   "officialSite": "https://www.getokogen.com/winter/index.html",
+   "cams": [
+    {
+     "id": "rxjCkkyyUjs",
+     "title": "夏油高原（Geto）鏡頭"
+    }
+   ],
+   "officialCamUrl": "https://www.getokogen.com/winter/index.html",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/geto-kogen/",
+   "tempC": 5.5,
+   "windKmh": 15.5,
+   "weatherCode": 53,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 6.7,
+     "tMin": -3.8
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 1.8,
+     "tMax": 3.8,
+     "tMin": -3.9
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 5.6,
+     "tMax": -3.7,
+     "tMin": -6.2
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 1.7,
+     "tMax": -5.1,
+     "tMin": -10.3
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 2.2,
+     "tMax": -3.4,
+     "tMin": -9.7
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 1.9,
+     "tMin": -6.2
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 3.7,
+     "tMin": -5.8
+    }
+   ],
+   "pastSnowCm": 3.8
+  },
+  "hakkoda": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": null,
+   "ticketNote": null,
+   "runCount": 2,
+   "liftCount": null,
+   "pisteKm": null,
+   "difficulty": null,
+   "access": "青森站搭 JR 巴士到「八甲田ロープウェー駅前」約 80 分，單程 ¥1,290",
+   "officialSite": "https://hakkoda-ropeway.jp/",
+   "cams": [],
+   "officialCamUrl": null,
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/hakkoda/",
+   "tempC": 3.1,
+   "windKmh": 16.6,
+   "weatherCode": 3,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 4,
+     "tMin": -5.9
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 29.4,
+     "tMax": 1.7,
+     "tMin": -7.2
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 7.1,
+     "tMax": -7.2,
+     "tMin": -9.3
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 6.9,
+     "tMax": -9.2,
+     "tMin": -15.7
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 0.4,
+     "tMax": -6.2,
+     "tMin": -15.6
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0.5,
+     "tMax": -2.1,
+     "tMin": -9
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0.1,
+     "tMax": 2.4,
+     "tMin": -9.4
+    }
+   ],
+   "pastSnowCm": 0.5
+  },
+  "nekoma": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": 6500,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": 33,
+   "liftCount": 13,
+   "pisteKm": null,
+   "difficulty": null,
+   "access": "郡山或會津若松站搭巴士到南區（南區 12/18 前關閉）",
+   "officialSite": "https://www.nekoma.co.jp/",
+   "cams": [],
+   "officialCamUrl": null,
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/nekoma/",
+   "tempC": 4.5,
+   "windKmh": 9.4,
+   "weatherCode": 3,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 6.4,
+     "tMin": -0.5
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0.4,
+     "tMax": 4.1,
+     "tMin": -1.6
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 2.7,
+     "tMax": -1.5,
+     "tMin": -3.7
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 5.9,
+     "tMax": -2.7,
+     "tMin": -7.6
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 8.1,
+     "tMax": -2.7,
+     "tMin": -8.1
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 0.8,
+     "tMin": -8.8
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 4.5,
+     "tMin": -4.1
+    }
+   ],
+   "pastSnowCm": 0
+  },
+  "grandeco": {
+   "state": "部分營業",
+   "liftsOpen": 2,
+   "liftsTotal": 4,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": 30,
+   "snowBaseCm": null,
+   "snowText": "30 cm",
+   "newSnowCm": null,
+   "reportedAt": "12/17 08:47",
+   "officialReportUrl": "https://grandecoresort.co.jp/snow/course/",
+   "subAreas": [
+    {
+     "name": "Grandeco",
+     "state": "部分營業",
+     "liftsOpen": 2,
+     "liftsTotal": 4,
+     "runsOpen": null,
+     "runsTotal": null,
+     "snowTopCm": 30,
+     "snowBaseCm": null,
+     "snowText": "30 cm",
+     "newSnowCm": null,
+     "reportedAt": "12/17 08:47",
+     "officialReportUrl": "https://grandecoresort.co.jp/snow/course/"
+    }
+   ],
+   "ticketYen": 4300,
+   "ticketNote": "官網定價・旺季平日，非線上早鳥價",
+   "runCount": 11,
+   "liftCount": 4,
+   "pisteKm": null,
+   "difficulty": {
+    "beginner": 40,
+    "intermediate": 45,
+    "advanced": 15
+   },
+   "access": "JR 豬苗代站轉免費接駁約 45 分（前一天 17:00 前預約）",
+   "officialSite": "https://grandecoresort.co.jp/snow/",
+   "cams": [],
+   "officialCamUrl": "https://grandecoresort.co.jp/snow/",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/grandeco/",
+   "tempC": 5.8,
+   "windKmh": 8.8,
+   "weatherCode": 3,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 7.6,
+     "tMin": 0.6
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0,
+     "tMax": 5.3,
+     "tMin": -0.2
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 2.5,
+     "tMax": -0.1,
+     "tMin": -2.4
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 6.5,
+     "tMax": -1.4,
+     "tMin": -6.3
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 7.4,
+     "tMax": -1.4,
+     "tMin": -7.1
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 2.1,
+     "tMin": -8.3
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 6.2,
+     "tMin": -4.2
+    }
+   ],
+   "pastSnowCm": 0
+  },
+  "shizukuishi": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": 6800,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": 20,
+   "liftCount": 6,
+   "pisteKm": 15.7,
+   "difficulty": null,
+   "access": "新幹線到盛岡，搭飯店巴士約 50 分（住宿客、3 天前預約）",
+   "officialSite": "https://www.princehotels.co.jp/ski/shizukuishi/winter/",
+   "cams": [],
+   "officialCamUrl": "https://www.princehotels.co.jp/ski/shizukuishi/livecamera/",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/shizukuishi/",
+   "tempC": 1.4,
+   "windKmh": 5.2,
+   "weatherCode": 51,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 6.6,
+     "tMin": -3.9
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0,
+     "tMax": 7,
+     "tMin": 0.7
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 0,
+     "tMax": 2.3,
+     "tMin": -1.7
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 0.3,
+     "tMax": 0.9,
+     "tMin": -3.7
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 0.6,
+     "tMax": 3.7,
+     "tMin": -4.3
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 5.3,
+     "tMin": -3.3
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 7.9,
+     "tMin": -2.6
+    }
+   ],
+   "pastSnowCm": 1.7
+  },
+  "gala-yuzawa": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": 8000,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": 12,
+   "liftCount": 8,
+   "pisteKm": 10.4,
+   "difficulty": null,
+   "access": "東京搭新幹線到ガーラ湯沢最快 71 分，車站直通雪場",
+   "officialSite": "https://gala.co.jp/winter/",
+   "cams": [],
+   "officialCamUrl": null,
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/gala-yuzawa/",
+   "tempC": 9.3,
+   "windKmh": 7.6,
+   "weatherCode": 51,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 12,
+     "tMin": 6.6
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0,
+     "tMax": 8.2,
+     "tMin": 4.3
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 0,
+     "tMax": 6.4,
+     "tMin": 1.7
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 7.1,
+     "tMax": 1.7,
+     "tMin": -0.5
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 8.5,
+     "tMax": 3.3,
+     "tMin": -0.8
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 5.1,
+     "tMin": -5.7
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 8.1,
+     "tMin": -6.4
+    }
+   ],
+   "pastSnowCm": 0
+  },
+  "naeba": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": 9800,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": 24,
+   "liftCount": 12,
+   "pisteKm": 18,
+   "difficulty": null,
+   "access": "新幹線到越後湯沢；住宿旅客有免費接駁到苗場王子飯店（要預約）",
+   "officialSite": "https://www.princehotels.co.jp/ski/naeba/",
+   "cams": [],
+   "officialCamUrl": "https://www.princehotels.co.jp/ski/naeba/livecamera/",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/naeba/",
+   "tempC": 5,
+   "windKmh": 5.8,
+   "weatherCode": 51,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 6,
+     "tMin": 0.6
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0,
+     "tMax": 4.8,
+     "tMin": 0.7
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 0.4,
+     "tMax": 3.9,
+     "tMin": -1.7
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 9.6,
+     "tMax": -1,
+     "tMin": -3.7
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 8.7,
+     "tMax": -0.7,
+     "tMin": -3.9
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 3.1,
+     "tMin": -4.5
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 5.4,
+     "tMin": -4.4
+    }
+   ],
+   "pastSnowCm": 0
+  },
+  "kagura": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": 8500,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": 30,
+   "liftCount": 16,
+   "pisteKm": 27.7,
+   "difficulty": null,
+   "access": "新幹線到越後湯沢，再搭巴士（約 18 分）",
+   "officialSite": "https://www.princehotels.co.jp/ski/kagura/winter/",
+   "cams": [],
+   "officialCamUrl": "https://www.princehotels.co.jp/ski/kagura/livecamera/",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/kagura/",
+   "tempC": 3.8,
+   "windKmh": 7.7,
+   "weatherCode": 53,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 8.1,
+     "tMin": 1.8
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0.3,
+     "tMax": 1.8,
+     "tMin": -2.7
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 3.1,
+     "tMax": -0.6,
+     "tMin": -4.6
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 8.7,
+     "tMax": -4.6,
+     "tMin": -6.6
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 8,
+     "tMax": -4.4,
+     "tMin": -8.4
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 1,
+     "tMin": -9.1
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 4.9,
+     "tMin": -6.5
+    }
+   ],
+   "pastSnowCm": 1.5
+  },
+  "ishiuchi-maruyama": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": 8500,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": 27,
+   "liftCount": 13,
+   "pisteKm": 14.3,
+   "difficulty": null,
+   "access": "新幹線到越後湯沢最快約 80 分，再搭 ¥100 的 4 雪場接駁或計程車",
+   "officialSite": "https://ishiuchi.or.jp/winter/",
+   "cams": [],
+   "officialCamUrl": "https://ishiuchi.or.jp/winter/livecamera/",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/ishiuchi-maruyama/",
+   "tempC": 9.6,
+   "windKmh": 7.4,
+   "weatherCode": 51,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 12.2,
+     "tMin": 7.4
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0,
+     "tMax": 9,
+     "tMin": 4.8
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 0,
+     "tMax": 6.5,
+     "tMin": 2.3
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 0,
+     "tMax": 2.6,
+     "tMin": 0.2
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 0.8,
+     "tMax": 4,
+     "tMin": -0.1
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 5.8,
+     "tMin": -5
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 8.8,
+     "tMin": -5.7
+    }
+   ],
+   "pastSnowCm": 0
+  },
+  "lotte-arai": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": 7777,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": 14,
+   "liftCount": 5,
+   "pisteKm": null,
+   "difficulty": {
+    "beginner": 36,
+    "intermediate": 36,
+    "advanced": 21
+   },
+   "access": "新幹線到上越妙高；免費接駁限住宿客",
+   "officialSite": "https://www.lottehotel.com/arai-resort/ja/snow-season",
+   "cams": [],
+   "officialCamUrl": "https://www.lottehotel.com/arai-resort/ja/snow-season",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/lotte-arai/",
+   "tempC": 8.9,
+   "windKmh": 2.6,
+   "weatherCode": 51,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 10.5,
+     "tMin": 5.2
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0,
+     "tMax": 7.4,
+     "tMin": 4.3
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 0,
+     "tMax": 5.8,
+     "tMin": 1.5
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 6.5,
+     "tMax": 1.5,
+     "tMin": -1.5
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 5.6,
+     "tMax": 3.4,
+     "tMin": -1.4
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 5.9,
+     "tMin": -0.9
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 8.4,
+     "tMin": -0.2
+    }
+   ],
+   "pastSnowCm": 0
+  },
+  "akakura-onsen": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": 7000,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": 16,
+   "liftCount": null,
+   "pisteKm": null,
+   "difficulty": null,
+   "access": "搭到妙高高原站，轉赤倉線巴士約 15 分",
+   "officialSite": "https://akakura-ski.com/",
+   "cams": [],
+   "officialCamUrl": null,
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/akakura-onsen/",
+   "tempC": 6.2,
+   "windKmh": 5,
+   "weatherCode": 1,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 10.1,
+     "tMin": 4.7
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0,
+     "tMax": 5.6,
+     "tMin": 1.4
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 1.6,
+     "tMax": 4.6,
+     "tMin": -0.6
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 15.1,
+     "tMax": -0.6,
+     "tMin": -4.1
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 6.8,
+     "tMax": -0.1,
+     "tMin": -3.9
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 4,
+     "tMin": -2.2
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 7.4,
+     "tMin": -2.4
+    }
+   ],
+   "pastSnowCm": 0.9
+  },
+  "myoko-suginohara": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": 9000,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": 16,
+   "liftCount": 5,
+   "pisteKm": 18.7,
+   "difficulty": null,
+   "access": "從東京搭新幹線與信濃鐵道到妙高高原站約 146 分，再搭車約 10 分或路線巴士約 30 分",
+   "officialSite": "https://www.princehotels.co.jp/ski/myoko/",
+   "cams": [],
+   "officialCamUrl": "https://www.princehotels.co.jp/ski/myoko/livecamera/",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/myoko-suginohara/",
+   "tempC": 3.8,
+   "windKmh": 6.1,
+   "weatherCode": 51,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 8.5,
+     "tMin": 1.9
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 1.6,
+     "tMax": 2,
+     "tMin": -1.6
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 6.9,
+     "tMax": 1,
+     "tMin": -2.6
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 14.8,
+     "tMax": -2.6,
+     "tMin": -6.9
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 6.6,
+     "tMax": -3,
+     "tMin": -6.9
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 1.3,
+     "tMin": -5.1
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 4.6,
+     "tMin": -4
+    }
+   ],
+   "pastSnowCm": 7.8
+  },
+  "shiga-kogen": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": 9500,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": null,
+   "liftCount": 45,
+   "pisteKm": null,
+   "difficulty": null,
+   "access": "新幹線到長野，搭長野電鐵到湯田中，再轉路線巴士上志賀高原",
+   "officialSite": "https://www.shigakogen.gr.jp/",
+   "cams": [],
+   "officialCamUrl": "https://www.shigakogen.gr.jp/live/index.html",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/shiga-kogen/",
+   "tempC": 4.7,
+   "windKmh": 10.9,
+   "weatherCode": 51,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 7.6,
+     "tMin": 1.6
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0.2,
+     "tMax": 1.6,
+     "tMin": -2.7
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 1.6,
+     "tMax": -0.6,
+     "tMin": -4.4
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 8.3,
+     "tMax": -3.1,
+     "tMin": -6.2
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 8,
+     "tMax": -2,
+     "tMin": -9
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 1.3,
+     "tMin": -9.7
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 4.7,
+     "tMin": -8.9
+    }
+   ],
+   "pastSnowCm": 0.4
+  },
+  "nozawa-onsen": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": 7800,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": null,
+   "liftCount": null,
+   "pisteKm": null,
+   "difficulty": null,
+   "access": "新幹線到飯山，轉野澤溫泉 Liner 巴士約 25 分，成人 ¥600，免預約",
+   "officialSite": "https://nozawaski.com/",
+   "cams": [],
+   "officialCamUrl": "https://nozawaski.com/winter/course/livecam_map/",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/nozawa-onsen/",
+   "tempC": 8.6,
+   "windKmh": 6.9,
+   "weatherCode": 51,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 11.4,
+     "tMin": 5
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0,
+     "tMax": 7.9,
+     "tMin": 3.6
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 0,
+     "tMax": 5.4,
+     "tMin": 1.5
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 6.9,
+     "tMax": 1.6,
+     "tMin": -1
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 6.8,
+     "tMax": 2.5,
+     "tMin": -0.8
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 4.7,
+     "tMin": -6
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 8.2,
+     "tMin": -6.5
+    }
+   ],
+   "pastSnowCm": 0
+  },
+  "happo-one": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": "https://www.hakubavalley.com/en/weather_en/",
+   "subAreas": [
+    {
+     "name": "白馬八方尾根",
+     "state": null,
+     "liftsOpen": null,
+     "liftsTotal": null,
+     "runsOpen": null,
+     "runsTotal": null,
+     "snowTopCm": null,
+     "snowBaseCm": null,
+     "snowText": null,
+     "newSnowCm": null,
+     "reportedAt": null,
+     "officialReportUrl": "https://www.hakubavalley.com/en/weather_en/"
+    }
+   ],
+   "ticketYen": 6400,
+   "ticketNote": "官網定價・開幕期，非線上早鳥價",
+   "runCount": null,
+   "liftCount": 21,
+   "pisteKm": null,
+   "difficulty": {
+    "beginner": 30,
+    "intermediate": 50,
+    "advanced": 20
+   },
+   "access": "新宿直達高速巴士約 4 小時，要預約",
+   "officialSite": "https://www.happo-one.jp/en/",
+   "cams": [
+    {
+     "id": "21HCv58C99o",
+     "title": "八方尾根全景"
+    },
+    {
+     "id": "9ej1bDX8Kd8",
+     "title": "兔平（Usagidaira）"
+    },
+    {
+     "id": "8xqRaPJX_N4",
+     "title": "Panorama 雪道"
+    },
+    {
+     "id": "hMY3VnL4Pyk",
+     "title": "纜車搭乘處"
+    },
+    {
+     "id": "BHo4tHKIDow",
+     "title": "第 3 停車場"
+    }
+   ],
+   "officialCamUrl": "https://www.happo-one.jp/gelande/livecamera/",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/happo-one/",
+   "tempC": 6.6,
+   "windKmh": 5.8,
+   "weatherCode": 61,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 8.8,
+     "tMin": 1.4
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0,
+     "tMax": 5.9,
+     "tMin": 1.5
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 0,
+     "tMax": 5.1,
+     "tMin": 0
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 4.6,
+     "tMax": 1.4,
+     "tMin": -0.5
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 0,
+     "tMax": 5,
+     "tMin": -4.4
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 4.7,
+     "tMin": -5.9
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 8.9,
+     "tMin": -3.7
+    }
+   ],
+   "pastSnowCm": 0
+  },
+  "hakuba-goryu": {
+   "state": "部分營業",
+   "liftsOpen": 4,
+   "liftsTotal": 10,
+   "runsOpen": 4,
+   "runsTotal": 12,
+   "snowTopCm": 50,
+   "snowBaseCm": 30,
+   "snowText": "山頂 50 cm、山腳 30 cm",
+   "newSnowCm": null,
+   "reportedAt": "12/17 06:45",
+   "officialReportUrl": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
+   "subAreas": [
+    {
+     "name": "白馬五龍",
+     "state": "部分營業",
+     "liftsOpen": 4,
+     "liftsTotal": 10,
+     "runsOpen": 4,
+     "runsTotal": 12,
+     "snowTopCm": 50,
+     "snowBaseCm": 30,
+     "snowText": "山頂 50 cm、山腳 30 cm",
+     "newSnowCm": null,
+     "reportedAt": "12/17 06:45",
+     "officialReportUrl": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/"
+    }
+   ],
+   "ticketYen": 10000,
+   "ticketNote": "官網定價・一般期，非線上早鳥價",
+   "runCount": null,
+   "liftCount": null,
+   "pisteKm": null,
+   "difficulty": null,
+   "access": "搭到神城站轉免費接駁，或長野站搭巴士約 1.25 小時",
+   "officialSite": "https://www.hakubagoryu.jp/",
+   "cams": [],
+   "officialCamUrl": "https://www.hakubagoryu.jp/en/live-camera/",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/hakuba-goryu/",
+   "tempC": 3.3,
+   "windKmh": 14.1,
+   "weatherCode": 61,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0.1,
+     "tMax": 6.6,
+     "tMin": -0.6
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 4.6,
+     "tMax": 1.3,
+     "tMin": -2.1
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 0,
+     "tMax": 0.5,
+     "tMin": -2.6
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 6.9,
+     "tMax": -2.5,
+     "tMin": -4.2
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 4.8,
+     "tMax": 0.1,
+     "tMin": -11.5
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 1.4,
+     "tMin": -12.7
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 4.9,
+     "tMin": -9.1
+    }
+   ],
+   "pastSnowCm": 2.4
+  },
+  "tsugaike": {
+   "state": "部分營業",
+   "liftsOpen": 4,
+   "liftsTotal": 17,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": 121,
+   "snowBaseCm": null,
+   "snowText": "121 cm",
+   "newSnowCm": null,
+   "reportedAt": "12/17 11:08",
+   "officialReportUrl": "https://www.hakubavalley.com/en/weather_en/",
+   "subAreas": [
+    {
+     "name": "栂池高原",
+     "state": "部分營業",
+     "liftsOpen": 4,
+     "liftsTotal": 17,
+     "runsOpen": null,
+     "runsTotal": null,
+     "snowTopCm": 121,
+     "snowBaseCm": null,
+     "snowText": "121 cm",
+     "newSnowCm": null,
+     "reportedAt": "12/17 11:08",
+     "officialReportUrl": "https://www.hakubavalley.com/en/weather_en/"
+    }
+   ],
+   "ticketYen": 9800,
+   "ticketNote": "官網定價・一般期，非線上早鳥價",
+   "runCount": 10,
+   "liftCount": null,
+   "pisteKm": null,
+   "difficulty": null,
+   "access": "白馬站搭路線巴士，或新宿搭高速巴士",
+   "officialSite": "https://www.tsugaike.gr.jp/",
+   "cams": [
+    {
+     "id": "2yuXHxRIBBY",
+     "title": "栂池（Tsugaike）鏡頭，小谷村有線電視"
+    }
+   ],
+   "officialCamUrl": "https://www.tsugaike.gr.jp/livecamera",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/tsugaike/",
+   "tempC": 5.5,
+   "windKmh": 4.7,
+   "weatherCode": 61,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 9,
+     "tMin": 1.5
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0,
+     "tMax": 4.8,
+     "tMin": 0.3
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 0,
+     "tMax": 3.9,
+     "tMin": -0.5
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 10.8,
+     "tMax": 0.1,
+     "tMin": -1.5
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 4.8,
+     "tMax": 4.2,
+     "tMin": -5.2
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 3.9,
+     "tMin": -6.8
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 8,
+     "tMin": -4.6
+    }
+   ],
+   "pastSnowCm": 0
+  },
+  "hakuba-iwatake": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": "https://www.hakubavalley.com/en/weather_en/",
+   "subAreas": [
+    {
+     "name": "白馬岩岳",
+     "state": null,
+     "liftsOpen": null,
+     "liftsTotal": null,
+     "runsOpen": null,
+     "runsTotal": null,
+     "snowTopCm": null,
+     "snowBaseCm": null,
+     "snowText": null,
+     "newSnowCm": null,
+     "reportedAt": null,
+     "officialReportUrl": "https://www.hakubavalley.com/en/weather_en/"
+    }
+   ],
+   "ticketYen": 7500,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": null,
+   "liftCount": 9,
+   "pisteKm": null,
+   "difficulty": null,
+   "access": "長野、新宿的高速巴士直達纜車站；白馬站有期間限定免費接駁",
+   "officialSite": "https://iwatake-mountain-resort.com/winter",
+   "cams": [],
+   "officialCamUrl": null,
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/hakuba-iwatake/",
+   "tempC": 5.7,
+   "windKmh": 5.8,
+   "weatherCode": 61,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 7.8,
+     "tMin": 0.4
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0,
+     "tMax": 5,
+     "tMin": 0.6
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 0,
+     "tMax": 4.2,
+     "tMin": -0.9
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 7.5,
+     "tMax": 0.5,
+     "tMin": -1.4
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 4.8,
+     "tMax": 4.1,
+     "tMin": -5.3
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 3.8,
+     "tMin": -6.8
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 8,
+     "tMin": -4.6
+    }
+   ],
+   "pastSnowCm": 0
+  },
+  "karuizawa": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": "https://www.princehotels.co.jp/ski/karuizawa/winter/",
+   "subAreas": [
+    {
+     "name": "輕井澤王子",
+     "state": null,
+     "liftsOpen": null,
+     "liftsTotal": null,
+     "runsOpen": null,
+     "runsTotal": null,
+     "snowTopCm": null,
+     "snowBaseCm": null,
+     "snowText": null,
+     "newSnowCm": null,
+     "reportedAt": null,
+     "officialReportUrl": "https://www.princehotels.co.jp/ski/karuizawa/winter/"
+    }
+   ],
+   "ticketYen": 8000,
+   "ticketNote": "官網定價・初滑期，非線上早鳥價",
+   "runCount": 14,
+   "liftCount": 8,
+   "pisteKm": 7.4,
+   "difficulty": null,
+   "access": "新幹線到輕井澤站，南口步行約 10 分",
+   "officialSite": "https://www.princehotels.co.jp/ski/karuizawa/winter/",
+   "cams": [],
+   "officialCamUrl": "https://www.princehotels.co.jp/ski/karuizawa/winter/",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/karuizawa/",
+   "tempC": 8,
+   "windKmh": 15.2,
+   "weatherCode": 0,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 9.4,
+     "tMin": 0.4
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0,
+     "tMax": 6.6,
+     "tMin": 0.6
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 0,
+     "tMax": 5.7,
+     "tMin": -1.5
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 10.6,
+     "tMax": 1.2,
+     "tMin": -6.1
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 10.8,
+     "tMax": 2.5,
+     "tMin": -10
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 1.8,
+     "tMin": -9.9
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 4.9,
+     "tMin": -6.7
+    }
+   ],
+   "pastSnowCm": 0
+  },
+  "sugadaira": {
+   "state": "部分營業",
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": 30,
+   "snowBaseCm": null,
+   "snowText": "30 cm",
+   "newSnowCm": null,
+   "reportedAt": "12/17 11:07",
+   "officialReportUrl": "https://sugadaira-snowresort.com/condition/",
+   "subAreas": [
+    {
+     "name": "菅平高原",
+     "state": "部分營業",
+     "liftsOpen": null,
+     "liftsTotal": null,
+     "runsOpen": null,
+     "runsTotal": null,
+     "snowTopCm": 30,
+     "snowBaseCm": null,
+     "snowText": "30 cm",
+     "newSnowCm": null,
+     "reportedAt": "12/17 11:07",
+     "officialReportUrl": "https://sugadaira-snowresort.com/condition/"
+    }
+   ],
+   "ticketYen": 6200,
+   "ticketNote": "官網定價・一般期，非線上早鳥價",
+   "runCount": 60,
+   "liftCount": 18,
+   "pisteKm": null,
+   "difficulty": null,
+   "access": "北陸新幹線到上田站，轉菅平高原線巴士約 55 分（大人 ¥700）",
+   "officialSite": "https://sugadaira-snowresort.com/",
+   "cams": [
+    {
+     "id": "Pb4ITxXazSU",
+     "title": "裏太郎親子雪道（Urataro）"
+    }
+   ],
+   "officialCamUrl": "https://sugadaira-snowresort.com/",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/sugadaira/",
+   "tempC": 4.8,
+   "windKmh": 8.6,
+   "weatherCode": 3,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 7.5,
+     "tMin": 0.9
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0,
+     "tMax": 2.3,
+     "tMin": -2.7
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 0,
+     "tMax": 0,
+     "tMin": -4.3
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 9.2,
+     "tMax": -3.9,
+     "tMin": -5.7
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 8.8,
+     "tMax": -1.6,
+     "tMin": -9.1
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 1,
+     "tMin": -8.6
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 4.3,
+     "tMin": -8.1
+    }
+   ],
+   "pastSnowCm": 0.3
+  },
+  "madarao": {
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
+   "officialReportUrl": null,
+   "subAreas": [],
+   "ticketYen": 9000,
+   "ticketNote": "成人 1 日券（一般期／高季，日圓）",
+   "runCount": 31,
+   "liftCount": 9,
+   "pisteKm": null,
+   "difficulty": null,
+   "access": "北陸新幹線到飯山站，再轉巴士",
+   "officialSite": "https://www.madarao.jp/ski",
+   "cams": [],
+   "officialCamUrl": "https://www.madarao.jp/ski/live-camera",
+   "sourceUrl": "https://japanskimap.com/zh-tw/resorts/madarao/",
+   "tempC": 5.1,
+   "windKmh": 5.1,
+   "weatherCode": 2,
+   "forecast": [
+    {
+     "date": "2026-12-17",
+     "snowCm": 0,
+     "tMax": 6.3,
+     "tMin": 1.5
+    },
+    {
+     "date": "2026-12-18",
+     "snowCm": 0,
+     "tMax": 5.2,
+     "tMin": -1.2
+    },
+    {
+     "date": "2026-12-19",
+     "snowCm": 2.2,
+     "tMax": 2.4,
+     "tMin": -2.3
+    },
+    {
+     "date": "2026-12-20",
+     "snowCm": 13.7,
+     "tMax": -2.2,
+     "tMin": -5.7
+    },
+    {
+     "date": "2026-12-21",
+     "snowCm": 6.8,
+     "tMax": -1.7,
+     "tMin": -5.5
+    },
+    {
+     "date": "2026-12-22",
+     "snowCm": 0,
+     "tMax": 2.4,
+     "tMin": -3.8
+    },
+    {
+     "date": "2026-12-23",
+     "snowCm": 0,
+     "tMax": 5.8,
+     "tMin": -4
+    }
+   ],
+   "pastSnowCm": 2.5
+  }
+ }
+}
+;
+var FAV_KEY = "japan-ski-favorites";
+var favorites = loadFavs();
+var region = "全部";
+var onlyFav = false;
+
+function loadFavs(){
+  try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); }
+  catch(e){ return new Set(); }
+}
+function saveFavs(){
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(favorites))); } catch(e){}
+}
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function snap(slug){ return (SNAPSHOT.resorts || {})[slug] || {}; }
+function fc3(s){ return (s.forecast || []).slice(0,3).reduce(function(a,f){ return a + (f.snowCm||0); }, 0); }
+function fmtYen(n){ return n == null ? "—" : "¥" + n.toLocaleString("ja-JP"); }
+function stateBadge(s){
+  if (!s.state) return '<span class="badge">暫無今日報告</span>';
+  var cls = s.state.indexOf("部分") >= 0 ? "partial" : (s.state.indexOf("營業") >= 0 ? "open" : "");
+  return '<span class="badge ' + cls + '">' + esc(s.state) + "</span>";
+}
+
+function renderHeroStats(){
+  var open = 0, maxSnow = null, maxSnowName = "", bestFc = null, bestFcName = "", cams = 0;
+  CATALOG.forEach(function(r){
+    var s = snap(r.slug);
+    if (s.state && s.state.indexOf("營業") >= 0) open++;
+    if (s.snowTopCm != null && (maxSnow == null || s.snowTopCm > maxSnow)){ maxSnow = s.snowTopCm; maxSnowName = r.name; }
+    var f = fc3(s);
+    if (bestFc == null || f > bestFc){ bestFc = f; bestFcName = r.name; }
+    cams += (s.cams || []).length;
+  });
+  document.getElementById("heroStats").innerHTML =
+    '<span class="hstat"><b>' + CATALOG.length + "</b> 座雪場</span>" +
+    '<span class="hstat">今日營業中 <b>' + open + "</b> 座</span>" +
+    (maxSnow != null ? '<span class="hstat">最深積雪 <b>' + maxSnow + " cm</b>（" + esc(maxSnowName) + "）</span>" : "") +
+    (bestFc != null && bestFc > 0 ? '<span class="hstat">未來 3 日降雪最多 <b>' + bestFc.toFixed(0) + " cm</b>（" + esc(bestFcName) + "）</span>" : "") +
+    '<span class="hstat">即時鏡頭 <b>' + cams + "</b> 支</span>";
+  renderAsOf();
+}
+function renderAsOf(){
+  var d = new Date(SNAPSHOT.asOf);
+  var txt = isNaN(d) ? SNAPSHOT.asOf : d.toLocaleString("zh-TW", { timeZone:"Asia/Taipei",
+    month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit", hour12:false });
+  document.getElementById("asOfText").textContent = "雪況資料更新於 " + txt + "（台北時間）";
+}
+
+function camFacade(r, cam){
+  return '<button type="button" class="cam" data-yt="' + esc(cam.id) + '" data-title="' + esc(r.name + " " + cam.title) + '" aria-label="播放 ' + esc(r.name + " " + cam.title) + ' 即時影像">' +
+    '<span class="live">LIVE</span><span class="play">▶</span>' +
+    '<span class="cam-label"><b>' + esc(r.name) + "</b><span>" + esc(cam.title) + "</span></span></button>";
+}
+function renderCamWall(){
+  var featured = [];
+  CATALOG.forEach(function(r){
+    var s = snap(r.slug);
+    if (s.cams && s.cams.length) featured.push({ r:r, cam:s.cams[0] });
+  });
+  document.getElementById("camWallSub").textContent =
+    "共 " + featured.length + " 座雪場有可嵌入的官方直播鏡頭（每座先放一支，全部鏡頭在雪場詳情裡）。點播放即看當下畫面。";
+  document.getElementById("camWall").innerHTML = featured.map(function(x){ return camFacade(x.r, x.cam); }).join("");
+}
+document.addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest(".cam[data-yt]") : null;
+  if (!btn) return;
+  var id = btn.getAttribute("data-yt");
+  var iframe = document.createElement("iframe");
+  iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&mute=1&playsinline=1";
+  iframe.title = btn.getAttribute("data-title") || "即時影像";
+  iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+  iframe.allowFullscreen = true;
+  var holder = document.createElement("div");
+  holder.className = "cam";
+  holder.style.cursor = "default";
+  holder.appendChild(iframe);
+  btn.replaceWith(holder);
+});
+
+function renderPills(){
+  var regions = ["全部"];
+  CATALOG.forEach(function(r){ if (regions.indexOf(r.region) < 0) regions.push(r.region); });
+  var html = regions.map(function(rg){
+    return '<button type="button" class="pill" data-region="' + esc(rg) + '" aria-pressed="' + (region === rg) + '">' + esc(rg) + "</button>";
+  }).join("");
+  html += '<button type="button" class="pill fav" id="favPill" aria-pressed="' + onlyFav + '">★ 只看收藏（' + favorites.size + "）</button>";
+  document.getElementById("regionPills").innerHTML = html;
+}
+
+function cardHtml(r){
+  var s = snap(r.slug);
+  var fav = favorites.has(r.slug);
+  var lifts = (s.liftsOpen != null && s.liftsTotal != null) ? s.liftsOpen + "<small>/" + s.liftsTotal + "</small>" : "—";
+  var camBtn = (s.cams && s.cams.length)
+    ? '<button type="button" class="btn" data-detail="' + esc(r.slug) + '" data-tab="cams">即時影像（' + s.cams.length + "）</button>"
+    : (s.officialCamUrl ? '<a class="btn" href="' + esc(s.officialCamUrl) + '" target="_blank" rel="noopener">官方影像頁</a>' : "");
+  return '<article class="card">' +
+    '<div class="card-top"><div><h3>' + esc(r.name) + '</h3><div class="names">' + esc(r.nameEn) + "・" + esc(r.nameJa) + "</div></div>" +
+    '<button type="button" class="fav-btn" data-fav="' + esc(r.slug) + '" aria-pressed="' + fav + '" aria-label="收藏 ' + esc(r.name) + '">' + (fav ? "★" : "☆") + "</button></div>" +
+    '<div>' + stateBadge(s) + ' <span class="region">' + esc(r.region) + "・" + esc(r.prefecture) + "</span></div>" +
+    '<p class="blurb">' + esc(r.blurb) + "</p>" +
+    '<div class="nums">' +
+      "<div><b>" + (s.snowTopCm != null ? s.snowTopCm + "<small> cm</small>" : "—") + "</b><span>山頂積雪</span></div>" +
+      "<div><b>" + (s.newSnowCm != null ? s.newSnowCm + "<small> cm</small>" : "—") + "</b><span>24h 新雪</span></div>" +
+      "<div><b>" + lifts + "</b><span>纜車運行</span></div>" +
+      "<div><b>" + (s.tempC != null ? s.tempC.toFixed(1) + "<small>°C</small>" : "—") + "</b><span>目前氣溫</span></div>" +
+    "</div>" +
+    '<div class="meta">' +
+      "<span>成人 1 日券 <b>" + fmtYen(s.ticketYen) + "</b></span>" +
+      "<span>未來 3 日降雪 <b>" + fc3(s).toFixed(0) + " cm</b></span>" +
+      (s.windKmh != null ? "<span>風速 <b>" + s.windKmh.toFixed(0) + " km/h</b></span>" : "") +
+    "</div>" +
+    '<div class="tags">' + r.tags.map(function(t){ return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
+    '<div class="card-actions"><button type="button" class="btn primary" data-detail="' + esc(r.slug) + '">詳情</button>' + camBtn + "</div>" +
+  "</article>";
+}
+
+function renderGrid(){
+  var q = document.getElementById("q").value.trim().toLowerCase();
+  var sort = document.getElementById("sort").value;
+  var list = CATALOG.filter(function(r){
+    if (region !== "全部" && r.region !== region) return false;
+    if (onlyFav && !favorites.has(r.slug)) return false;
+    if (q){
+      var hay = (r.name + " " + r.nameEn + " " + r.nameJa + " " + r.prefecture + " " + r.tags.join(" ")).toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+  var val = {
+    newSnow: function(r){ return snap(r.slug).newSnowCm; },
+    snow: function(r){ return snap(r.slug).snowTopCm; },
+    forecast3: function(r){ return fc3(snap(r.slug)); },
+    temp: function(r){ return snap(r.slug).tempC; }
+  };
+  if (sort === "ticket"){
+    list.sort(function(a,b){
+      var x = snap(a.slug).ticketYen, y = snap(b.slug).ticketYen;
+      if (x == null) return 1; if (y == null) return -1; return x - y;
+    });
+  } else if (val[sort]){
+    var asc = sort === "temp";
+    list.sort(function(a,b){
+      var x = val[sort](a), y = val[sort](b);
+      if (x == null) return 1; if (y == null) return -1;
+      return asc ? x - y : y - x;
+    });
+  }
+  document.getElementById("gridSub").textContent = "顯示 " + list.length + " / " + CATALOG.length + " 座。點「詳情」看分區雪況、雪道難度、7 日降雪預報與全部鏡頭。";
+  document.getElementById("grid").innerHTML = list.length
+    ? list.map(cardHtml).join("")
+    : '<div class="empty">沒有符合條件的雪場。' + (onlyFav ? "先點卡片右上角的 ☆ 收藏幾座吧。" : "換個關鍵字試試。") + "</div>";
+}
+
+function detailHtml(r){
+  var s = snap(r.slug);
+  var html = '<div class="dlg-head"><div><h3 id="dlgTitle">' + esc(r.name) + '</h3>' +
+    '<div class="names" style="color:var(--dim);font-size:13px">' + esc(r.nameEn) + "・" + esc(r.nameJa) + "・" + esc(r.region) + "・" + esc(r.prefecture) + "</div></div>" +
+    '<button type="button" class="close-btn" id="dlgClose" aria-label="關閉">✕</button></div>';
+  html += '<p class="blurb" style="margin-top:10px">' + esc(r.blurb) + "</p>";
+  html += '<div style="margin-top:8px">' + stateBadge(s) +
+    (s.reportedAt ? ' <span class="region">官方更新 ' + esc(s.reportedAt) + "</span>" : "") + "</div>";
+
+  if (s.subAreas && s.subAreas.length){
+    html += "<h4>今日分區狀況</h4><table><tr><th>分區</th><th>狀態</th><th>纜車</th><th>雪道</th><th>積雪<br>(頂/腳)</th><th>新雪</th></tr>";
+    s.subAreas.forEach(function(a){
+      html += "<tr><td>" + esc(a.name) + "</td><td>" + esc(a.state || "—") + "</td><td>" +
+        (a.liftsOpen != null ? a.liftsOpen + "/" + a.liftsTotal : "—") + "</td><td>" +
+        (a.runsOpen != null ? a.runsOpen + "/" + a.runsTotal : "—") + "</td><td>" +
+        (a.snowTopCm != null ? a.snowTopCm + (a.snowBaseCm != null ? "/" + a.snowBaseCm : "") + " cm" : esc(a.snowText || "—")) + "</td><td>" +
+        (a.newSnowCm != null ? a.newSnowCm + " cm" : "—") + "</td></tr>";
+    });
+    html += "</table>";
+  } else {
+    html += "<h4>今日狀況</h4><p class=\"blurb\">暫無今日官方報告（季初未開幕或當天未發布）。天氣與降雪預報仍可參考下方模式估計。</p>";
+  }
+
+  html += "<h4>雪場資料</h4><table>" +
+    "<tr><th>成人 1 日券</th><td>" + fmtYen(s.ticketYen) + (s.ticketNote ? "（" + esc(s.ticketNote) + "）" : "") + "</td></tr>" +
+    "<tr><th>雪道 / 纜車</th><td>" + (s.runCount != null ? s.runCount + " 條" : "—") + " / " + (s.liftCount != null ? s.liftCount + " 座" : "—") +
+      (s.pisteKm != null ? "・總長 " + s.pisteKm + " km" : "") + "</td></tr>" +
+    "<tr><th>目前天氣</th><td>" + (s.tempC != null ? s.tempC.toFixed(1) + "°C" : "—") +
+      (s.windKmh != null ? "・風速 " + s.windKmh.toFixed(0) + " km/h" : "") +
+      (s.pastSnowCm != null ? "・過去 3 日模式降雪 " + s.pastSnowCm.toFixed(0) + " cm" : "") + "</td></tr>" +
+    (s.access ? "<tr><th>交通</th><td>" + esc(s.access) + "</td></tr>" : "") +
+    "</table>";
+
+  if (s.difficulty){
+    var d = s.difficulty;
+    html += "<h4>雪道難度分布</h4>" +
+      '<div class="diffbar"><i style="width:' + d.beginner + '%;background:var(--good)"></i>' +
+      '<i style="width:' + d.intermediate + '%;background:#2f7fc4"></i>' +
+      '<i style="width:' + d.advanced + '%;background:var(--accent)"></i></div>' +
+      '<div class="diff-legend"><span>初級 ' + d.beginner + "%</span><span>中級 " + d.intermediate +
+      "%</span><span>上級 " + d.advanced + "%</span></div>";
+  }
+
+  if (s.forecast && s.forecast.length){
+    var maxCm = Math.max.apply(null, s.forecast.map(function(f){ return f.snowCm; }).concat([1]));
+    var dows = ["日","一","二","三","四","五","六"];
+    html += "<h4>未來 7 日降雪預報（Open-Meteo 模式估計）</h4><div class=\"fc\">";
+    s.forecast.forEach(function(f){
+      var dt = new Date(f.date + "T12:00:00+09:00");
+      html += '<div class="day"><div class="dow">' + (dt.getMonth()+1) + "/" + dt.getDate() + "（" + dows[dt.getDay()] + "）</div>" +
+        '<div class="bar"><i style="height:' + Math.max(4, Math.round(f.snowCm / maxCm * 100)) + '%"></i></div>' +
+        '<div class="cm">' + f.snowCm.toFixed(0) + ' cm</div>' +
+        '<div class="tmp">' + (f.tMin != null ? Math.round(f.tMin) : "—") + "° / " + (f.tMax != null ? Math.round(f.tMax) : "—") + "°</div></div>";
+    });
+    html += "</div>";
+  }
+
+  html += '<h4 id="dlgCams">即時影像</h4>';
+  if (s.cams && s.cams.length){
+    html += '<div class="camlist">' + s.cams.map(function(c){ return camFacade(r, c); }).join("") + "</div>";
+  } else {
+    html += '<p class="blurb">這座雪場沒有可嵌入的官方直播鏡頭' +
+      (s.officialCamUrl ? '，可到官方即時影像頁查看。' : "。") + "</p>";
+  }
+
+  var links = "";
+  if (s.officialSite) links += '<a href="' + esc(s.officialSite) + '" target="_blank" rel="noopener">官方網站</a>';
+  if (s.officialReportUrl) links += '<a href="' + esc(s.officialReportUrl) + '" target="_blank" rel="noopener">官方雪況頁</a>';
+  if (s.officialCamUrl) links += '<a href="' + esc(s.officialCamUrl) + '" target="_blank" rel="noopener">官方即時影像頁</a>';
+  links += '<a href="' + esc(s.sourceUrl || ("https://japanskimap.com/zh-tw/resorts/" + r.slug + "/")) + '" target="_blank" rel="noopener">Japan Ski Map 雪場頁</a>';
+  html += "<h4>連結</h4><div class=\"links\">" + links + "</div>";
+  return html;
+}
+
+var dlg = document.getElementById("dlg");
+function openDetail(slug, tab){
+  var r = CATALOG.filter(function(x){ return x.slug === slug; })[0];
+  if (!r) return;
+  document.getElementById("dlgIn").innerHTML = detailHtml(r);
+  if (!dlg.open) dlg.showModal();
+  document.getElementById("dlgClose").addEventListener("click", function(){ dlg.close(); });
+  if (tab === "cams"){
+    var el = document.getElementById("dlgCams");
+    if (el) el.scrollIntoView({ block:"start" });
+  }
+}
+dlg.addEventListener("click", function(e){
+  var rect = dlg.getBoundingClientRect();
+  if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dlg.close();
+});
+
+document.getElementById("grid").addEventListener("click", function(e){
+  var favBtn = e.target.closest ? e.target.closest("[data-fav]") : null;
+  if (favBtn){
+    var slug = favBtn.getAttribute("data-fav");
+    if (favorites.has(slug)) favorites.delete(slug); else favorites.add(slug);
+    saveFavs(); renderPills(); renderGrid();
+    return;
+  }
+  var det = e.target.closest ? e.target.closest("[data-detail]") : null;
+  if (det) openDetail(det.getAttribute("data-detail"), det.getAttribute("data-tab"));
+});
+document.getElementById("regionPills").addEventListener("click", function(e){
+  var pill = e.target.closest ? e.target.closest("[data-region]") : null;
+  if (pill){ region = pill.getAttribute("data-region"); renderPills(); renderGrid(); return; }
+  if (e.target.closest && e.target.closest("#favPill")){ onlyFav = !onlyFav; renderPills(); renderGrid(); }
+});
+document.getElementById("q").addEventListener("input", renderGrid);
+document.getElementById("sort").addEventListener("change", renderGrid);
+
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var el = document.getElementById(btn.getAttribute("data-copy"));
+    var text = el ? el.textContent : "";
+    function done(){ btn.textContent = "已複製 ✓"; setTimeout(function(){ btn.textContent = "複製指令"; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){}
+      ta.remove();
+    }
+  });
+});
+
+function renderAll(){ renderHeroStats(); renderCamWall(); renderPills(); renderGrid(); }
+renderAll();
+
+/* On GitHub Pages, data.json sits next to this page and is refreshed by
+   GitHub Actions; load it when present and newer than the baked snapshot. */
+var SHOULD_FETCH_DATA = true;
+if (SHOULD_FETCH_DATA && window.fetch){
+  fetch("data.json", { cache: "no-store" })
+    .then(function(res){ if (!res.ok) throw new Error(res.status); return res.json(); })
+    .then(function(data){
+      if (data && data.resorts && data.asOf && data.asOf > SNAPSHOT.asOf){
+        SNAPSHOT = data;
+        renderAll();
+      }
+    })
+    .catch(function(){ /* keep baked snapshot */ });
+}
+</script>
+</body>
+</html>
