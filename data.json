@@ -1,60 +1,60 @@
 {
- "asOf": "2026-12-24T11:29:24.795Z",
+ "asOf": "2026-12-25T02:35:32.489Z",
  "source": "Japan Ski Map（彙整各雪場官方報告）+ Open-Meteo",
  "resorts": {
   "niseko-united": {
    "state": "部分營業",
-   "liftsOpen": 16,
-   "liftsTotal": 27,
-   "runsOpen": 45,
-   "runsTotal": 82,
-   "snowTopCm": 190,
+   "liftsOpen": 5,
+   "liftsTotal": 6,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": 110,
    "snowBaseCm": 90,
    "snowText": null,
    "newSnowCm": 10,
-   "reportedAt": "12/24 07:30",
+   "reportedAt": "12/25 06:50",
    "officialReportUrl": "https://www.niseko.ne.jp/en/niseko-lift-status/",
    "subAreas": [
     {
      "name": "二世谷 比羅夫（Grand Hirafu）",
-     "state": "部分營業",
-     "liftsOpen": 7,
-     "liftsTotal": 9,
-     "runsOpen": 17,
-     "runsTotal": 42,
-     "snowTopCm": 190,
-     "snowBaseCm": 70,
-     "snowText": "山頂 190 cm、山腳 70 cm",
-     "newSnowCm": 10,
-     "reportedAt": "12/24 07:30",
+     "state": null,
+     "liftsOpen": null,
+     "liftsTotal": null,
+     "runsOpen": null,
+     "runsTotal": null,
+     "snowTopCm": null,
+     "snowBaseCm": null,
+     "snowText": null,
+     "newSnowCm": null,
+     "reportedAt": null,
      "officialReportUrl": "https://www.niseko.ne.jp/en/niseko-lift-status/"
     },
     {
      "name": "二世谷 花園（Hanazono）",
-     "state": "營業中",
-     "liftsOpen": 4,
-     "liftsTotal": 4,
-     "runsOpen": 12,
-     "runsTotal": 12,
-     "snowTopCm": 140,
-     "snowBaseCm": 75,
-     "snowText": "山頂 140 cm、山腳 75 cm",
-     "newSnowCm": 7,
-     "reportedAt": "12/24 08:24",
+     "state": null,
+     "liftsOpen": null,
+     "liftsTotal": null,
+     "runsOpen": null,
+     "runsTotal": null,
+     "snowTopCm": null,
+     "snowBaseCm": null,
+     "snowText": null,
+     "newSnowCm": null,
+     "reportedAt": null,
      "officialReportUrl": "https://www.niseko.ne.jp/en/niseko-lift-status/"
     },
     {
      "name": "二世古村（Niseko Village）",
-     "state": "今日未營業",
-     "liftsOpen": 0,
-     "liftsTotal": 8,
-     "runsOpen": 16,
-     "runsTotal": 28,
-     "snowTopCm": 132,
-     "snowBaseCm": 80,
-     "snowText": "山頂 132 cm、山腳 80 cm",
-     "newSnowCm": 0,
-     "reportedAt": "12/24 06:39",
+     "state": null,
+     "liftsOpen": null,
+     "liftsTotal": null,
+     "runsOpen": null,
+     "runsTotal": null,
+     "snowTopCm": null,
+     "snowBaseCm": null,
+     "snowText": null,
+     "newSnowCm": null,
+     "reportedAt": null,
      "officialReportUrl": "https://www.niseko.ne.jp/en/niseko-lift-status/"
     },
     {
@@ -67,8 +67,8 @@
      "snowTopCm": 110,
      "snowBaseCm": 90,
      "snowText": "山頂 110 cm、山腳 90 cm",
-     "newSnowCm": 0,
-     "reportedAt": "12/24 07:14",
+     "newSnowCm": 10,
+     "reportedAt": "12/25 06:50",
      "officialReportUrl": "https://www.niseko.ne.jp/en/niseko-lift-status/"
     }
    ],
@@ -108,80 +108,80 @@
    ],
    "officialCamUrl": "https://www.niseko.ne.jp/ja/livecamera",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/niseko-united/",
-   "tempC": -8.4,
-   "windKmh": 4.9,
-   "weatherCode": 2,
+   "tempC": -4.6,
+   "windKmh": 5.3,
+   "weatherCode": 71,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 3.6,
-     "tMax": 0.2,
-     "tMin": -11.9
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 3.2,
-     "tMax": -4.3,
-     "tMin": -13.9
-    },
-    {
-     "date": "2026-12-26",
-     "snowCm": 14.6,
-     "tMax": -4,
+     "snowCm": 5.7,
+     "tMax": -3.9,
      "tMin": -13.2
     },
     {
+     "date": "2026-12-26",
+     "snowCm": 12.3,
+     "tMax": -3.8,
+     "tMin": -14.1
+    },
+    {
      "date": "2026-12-27",
-     "snowCm": 4.5,
-     "tMax": -8.2,
-     "tMin": -16.5
+     "snowCm": 4,
+     "tMax": -8.1,
+     "tMin": -17.7
     },
     {
      "date": "2026-12-28",
-     "snowCm": 2.2,
+     "snowCm": 2.5,
      "tMax": -4.7,
-     "tMin": -17.6
+     "tMin": -18.3
     },
     {
      "date": "2026-12-29",
-     "snowCm": 4.2,
-     "tMax": -5.9,
-     "tMin": -13.1
+     "snowCm": 4.5,
+     "tMax": -6.3,
+     "tMin": -12.2
     },
     {
      "date": "2026-12-30",
-     "snowCm": 3.9,
+     "snowCm": 3.5,
      "tMax": -7.5,
-     "tMin": -14.7
+     "tMin": -13.3
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 3.2,
+     "tMax": 1.1,
+     "tMin": -12.8
     }
    ],
-   "pastSnowCm": 3.9
+   "pastSnowCm": 6.4
   },
   "rusutsu": {
-   "state": "部分營業",
-   "liftsOpen": 13,
-   "liftsTotal": 18,
-   "runsOpen": 42,
-   "runsTotal": 60,
-   "snowTopCm": 40,
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
    "snowBaseCm": null,
-   "snowText": "West 山 30 cm、East 山 30 cm、Isola 山 40 cm",
-   "newSnowCm": 4,
-   "reportedAt": "12/24 09:26",
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
    "officialReportUrl": "https://rusutsu.com/lift-and-trail-status/",
    "subAreas": [
     {
      "name": "留壽都",
-     "state": "部分營業",
-     "liftsOpen": 13,
-     "liftsTotal": 18,
-     "runsOpen": 42,
-     "runsTotal": 60,
-     "snowTopCm": 40,
+     "state": null,
+     "liftsOpen": null,
+     "liftsTotal": null,
+     "runsOpen": null,
+     "runsTotal": null,
+     "snowTopCm": null,
      "snowBaseCm": null,
-     "snowText": "West 山 30 cm、East 山 30 cm、Isola 山 40 cm",
-     "newSnowCm": 4,
-     "reportedAt": "12/24 09:26",
+     "snowText": null,
+     "newSnowCm": null,
+     "reportedAt": null,
      "officialReportUrl": "https://rusutsu.com/lift-and-trail-status/"
     }
    ],
@@ -196,80 +196,80 @@
    "cams": [],
    "officialCamUrl": "https://rusutsu.com/live-mountain-cams/",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/rusutsu/",
-   "tempC": -6.8,
-   "windKmh": 8.6,
-   "weatherCode": 2,
+   "tempC": -3.8,
+   "windKmh": 8.3,
+   "weatherCode": 71,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 2.7,
-     "tMax": 0.4,
-     "tMin": -9.7
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 1.8,
+     "snowCm": 4.3,
      "tMax": -3.6,
-     "tMin": -10.1
+     "tMin": -8.6
     },
     {
      "date": "2026-12-26",
-     "snowCm": 9.7,
-     "tMax": -4.4,
-     "tMin": -14.5
+     "snowCm": 8.5,
+     "tMax": -4.3,
+     "tMin": -15.3
     },
     {
      "date": "2026-12-27",
-     "snowCm": 0.7,
+     "snowCm": 0.6,
      "tMax": -8.8,
-     "tMin": -14.7
+     "tMin": -14.9
     },
     {
      "date": "2026-12-28",
-     "snowCm": 2.2,
-     "tMax": -4.6,
-     "tMin": -14.2
+     "snowCm": 2,
+     "tMax": -5,
+     "tMin": -16.7
     },
     {
      "date": "2026-12-29",
-     "snowCm": 0.8,
-     "tMax": -5.9,
-     "tMin": -13.1
+     "snowCm": 1,
+     "tMax": -6.6,
+     "tMin": -14.3
     },
     {
      "date": "2026-12-30",
-     "snowCm": 2.9,
+     "snowCm": 2.5,
      "tMax": -7.8,
-     "tMin": -13.6
+     "tMin": -14.1
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 2.3,
+     "tMax": 1.1,
+     "tMin": -12.1
     }
    ],
-   "pastSnowCm": 0.1
+   "pastSnowCm": 3
   },
   "kiroro": {
-   "state": "部分營業",
-   "liftsOpen": 9,
-   "liftsTotal": 9,
-   "runsOpen": 22,
-   "runsTotal": 24,
-   "snowTopCm": 195,
-   "snowBaseCm": 100,
-   "snowText": "山頂 195 cm、山腳 100 cm",
-   "newSnowCm": 15,
-   "reportedAt": "12/24 06:42",
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
    "officialReportUrl": "https://www.kiroro.co.jp/dashboard/",
    "subAreas": [
     {
      "name": "Kiroro",
-     "state": "部分營業",
-     "liftsOpen": 9,
-     "liftsTotal": 9,
-     "runsOpen": 22,
-     "runsTotal": 24,
-     "snowTopCm": 195,
-     "snowBaseCm": 100,
-     "snowText": "山頂 195 cm、山腳 100 cm",
-     "newSnowCm": 15,
-     "reportedAt": "12/24 06:42",
+     "state": null,
+     "liftsOpen": null,
+     "liftsTotal": null,
+     "runsOpen": null,
+     "runsTotal": null,
+     "snowTopCm": null,
+     "snowBaseCm": null,
+     "snowText": null,
+     "newSnowCm": null,
+     "reportedAt": null,
      "officialReportUrl": "https://www.kiroro.co.jp/dashboard/"
     }
    ],
@@ -305,54 +305,54 @@
    ],
    "officialCamUrl": "https://www.kiroro.co.jp/ja/livecamera/",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/kiroro/",
-   "tempC": -6.5,
-   "windKmh": 15.4,
-   "weatherCode": 2,
+   "tempC": -5.8,
+   "windKmh": 7.9,
+   "weatherCode": 71,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 4.1,
-     "tMax": -0.1,
-     "tMin": -9.3
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 2.4,
-     "tMax": -6.2,
-     "tMin": -10
+     "snowCm": 3.4,
+     "tMax": -5.4,
+     "tMin": -9.1
     },
     {
      "date": "2026-12-26",
-     "snowCm": 22.9,
-     "tMax": -5.2,
-     "tMin": -14.2
+     "snowCm": 17.3,
+     "tMax": -5.1,
+     "tMin": -14.9
     },
     {
      "date": "2026-12-27",
-     "snowCm": 1.4,
+     "snowCm": 1.6,
      "tMax": -10.2,
-     "tMin": -14.5
+     "tMin": -14.8
     },
     {
      "date": "2026-12-28",
-     "snowCm": 2.9,
-     "tMax": -6.6,
-     "tMin": -12.4
+     "snowCm": 2.4,
+     "tMax": -6.8,
+     "tMin": -14
     },
     {
      "date": "2026-12-29",
-     "snowCm": 0.1,
-     "tMax": -7.4,
-     "tMin": -13.2
+     "snowCm": 0.9,
+     "tMax": -7.8,
+     "tMin": -13
     },
     {
      "date": "2026-12-30",
-     "snowCm": 1.5,
-     "tMax": -9.1,
-     "tMin": -15
+     "snowCm": 1.7,
+     "tMax": -9.2,
+     "tMin": -13.7
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 1.4,
+     "tMax": 1,
+     "tMin": -14.7
     }
    ],
-   "pastSnowCm": 4.6
+   "pastSnowCm": 6
   },
   "furano": {
    "state": null,
@@ -397,80 +397,80 @@
    "cams": [],
    "officialCamUrl": "https://www.princehotels.co.jp/ski/furano/livecamera/",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/furano/",
-   "tempC": -9.6,
-   "windKmh": 5.7,
-   "weatherCode": 85,
+   "tempC": -8.5,
+   "windKmh": 7.8,
+   "weatherCode": 3,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 4.6,
-     "tMax": -2.1,
-     "tMin": -13.9
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 3.9,
-     "tMax": -8.4,
-     "tMin": -16.6
+     "snowCm": 5.5,
+     "tMax": -7,
+     "tMin": -13.8
     },
     {
      "date": "2026-12-26",
-     "snowCm": 9.9,
-     "tMax": -7.9,
-     "tMin": -21.9
+     "snowCm": 14.1,
+     "tMax": -8.9,
+     "tMin": -19.5
     },
     {
      "date": "2026-12-27",
-     "snowCm": 2.5,
+     "snowCm": 2.3,
      "tMax": -11.8,
-     "tMin": -22
+     "tMin": -21.2
     },
     {
      "date": "2026-12-28",
-     "snowCm": 1.6,
-     "tMax": -7.9,
-     "tMin": -21.9
+     "snowCm": 1.9,
+     "tMax": -8.3,
+     "tMin": -21.7
     },
     {
      "date": "2026-12-29",
-     "snowCm": 1.6,
-     "tMax": -8.9,
-     "tMin": -20.1
+     "snowCm": 2,
+     "tMax": -9.4,
+     "tMin": -18.9
     },
     {
      "date": "2026-12-30",
-     "snowCm": 3.9,
-     "tMax": -11.5,
-     "tMin": -19.3
+     "snowCm": 2.7,
+     "tMax": -11.2,
+     "tMin": -16.6
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 0.4,
+     "tMax": -7.5,
+     "tMin": -21.4
     }
    ],
-   "pastSnowCm": 0.8
+   "pastSnowCm": 5.3
   },
   "tomamu": {
-   "state": "部分營業",
-   "liftsOpen": 5,
-   "liftsTotal": 6,
-   "runsOpen": 27,
-   "runsTotal": 29,
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
    "snowTopCm": 77,
    "snowBaseCm": 40,
    "snowText": "山頂 77 cm、山腳 40 cm",
    "newSnowCm": null,
-   "reportedAt": "12/24 08:30",
+   "reportedAt": "12/25 03:43",
    "officialReportUrl": "https://www.snowtomamu.jp/winter/ski/ski-slope/condition/",
    "subAreas": [
     {
      "name": "星野 TOMAMU",
-     "state": "部分營業",
-     "liftsOpen": 5,
-     "liftsTotal": 6,
-     "runsOpen": 27,
-     "runsTotal": 29,
+     "state": null,
+     "liftsOpen": null,
+     "liftsTotal": null,
+     "runsOpen": null,
+     "runsTotal": null,
      "snowTopCm": 77,
      "snowBaseCm": 40,
      "snowText": "山頂 77 cm、山腳 40 cm",
      "newSnowCm": null,
-     "reportedAt": "12/24 08:30",
+     "reportedAt": "12/25 03:43",
      "officialReportUrl": "https://www.snowtomamu.jp/winter/ski/ski-slope/condition/"
     }
    ],
@@ -485,80 +485,80 @@
    "cams": [],
    "officialCamUrl": null,
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/tomamu/",
-   "tempC": -6.5,
-   "windKmh": 16.5,
-   "weatherCode": 85,
+   "tempC": -5.5,
+   "windKmh": 10.2,
+   "weatherCode": 3,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 2.5,
-     "tMax": 0.6,
-     "tMin": -8.8
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 4.3,
-     "tMax": -5.8,
-     "tMin": -9.6
+     "snowCm": 5.3,
+     "tMax": -5.3,
+     "tMin": -8.7
     },
     {
      "date": "2026-12-26",
-     "snowCm": 12.2,
-     "tMax": -5.4,
-     "tMin": -20
+     "snowCm": 14.3,
+     "tMax": -5,
+     "tMin": -17.8
     },
     {
      "date": "2026-12-27",
-     "snowCm": 0.5,
+     "snowCm": 0.4,
      "tMax": -10.6,
-     "tMin": -20.2
+     "tMin": -15.8
     },
     {
      "date": "2026-12-28",
-     "snowCm": 2.6,
-     "tMax": -6.7,
-     "tMin": -13.5
+     "snowCm": 3.6,
+     "tMax": -7.9,
+     "tMin": -16.2
     },
     {
      "date": "2026-12-29",
-     "snowCm": 0.1,
-     "tMax": -7.5,
-     "tMin": -15.7
+     "snowCm": 0.4,
+     "tMax": -8.1,
+     "tMin": -15.8
     },
     {
      "date": "2026-12-30",
      "snowCm": 1.3,
-     "tMax": -9.5,
-     "tMin": -14.3
+     "tMax": -9.3,
+     "tMin": -14.2
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 0.3,
+     "tMax": -6,
+     "tMin": -15.3
     }
    ],
-   "pastSnowCm": 1.4
+   "pastSnowCm": 4
   },
   "sapporo-teine": {
-   "state": "部分營業",
-   "liftsOpen": 8,
-   "liftsTotal": 9,
-   "runsOpen": 13,
-   "runsTotal": 15,
-   "snowTopCm": 180,
-   "snowBaseCm": 130,
-   "snowText": "山頂 180 cm、山腳 130 cm",
-   "newSnowCm": 5,
-   "reportedAt": "12/24 09:50",
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
+   "snowTopCm": null,
+   "snowBaseCm": null,
+   "snowText": null,
+   "newSnowCm": null,
+   "reportedAt": null,
    "officialReportUrl": "https://sapporo-teine.com/snow/gelande-report",
    "subAreas": [
     {
      "name": "札幌手稻",
-     "state": "部分營業",
-     "liftsOpen": 8,
-     "liftsTotal": 9,
-     "runsOpen": 13,
-     "runsTotal": 15,
-     "snowTopCm": 180,
-     "snowBaseCm": 130,
-     "snowText": "山頂 180 cm、山腳 130 cm",
-     "newSnowCm": 5,
-     "reportedAt": "12/24 09:50",
+     "state": null,
+     "liftsOpen": null,
+     "liftsTotal": null,
+     "runsOpen": null,
+     "runsTotal": null,
+     "snowTopCm": null,
+     "snowBaseCm": null,
+     "snowText": null,
+     "newSnowCm": null,
+     "reportedAt": null,
      "officialReportUrl": "https://sapporo-teine.com/snow/gelande-report"
     }
    ],
@@ -586,54 +586,54 @@
    ],
    "officialCamUrl": "https://sapporo-teine.com/snow/gelande-report",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/sapporo-teine/",
-   "tempC": -7.8,
-   "windKmh": 14.8,
-   "weatherCode": 3,
+   "tempC": -7,
+   "windKmh": 7.5,
+   "weatherCode": 71,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 3.8,
-     "tMax": -1.1,
-     "tMin": -11.7
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 2.4,
-     "tMax": -6.5,
-     "tMin": -14.2
+     "snowCm": 3.9,
+     "tMax": -6.1,
+     "tMin": -13.2
     },
     {
      "date": "2026-12-26",
-     "snowCm": 22.8,
-     "tMax": -6.1,
-     "tMin": -15.4
+     "snowCm": 17.4,
+     "tMax": -5.9,
+     "tMin": -16.3
     },
     {
      "date": "2026-12-27",
      "snowCm": 2.3,
-     "tMax": -10.5,
-     "tMin": -15.7
+     "tMax": -10.4,
+     "tMin": -15.4
     },
     {
      "date": "2026-12-28",
-     "snowCm": 2,
-     "tMax": -6.2,
-     "tMin": -13.9
+     "snowCm": 1.5,
+     "tMax": -6.9,
+     "tMin": -15.9
     },
     {
      "date": "2026-12-29",
-     "snowCm": 0.1,
-     "tMax": -7.5,
-     "tMin": -14
+     "snowCm": 0.2,
+     "tMax": -8,
+     "tMin": -14.5
     },
     {
      "date": "2026-12-30",
-     "snowCm": 0.4,
-     "tMax": -9.8,
-     "tMin": -15.5
+     "snowCm": 0.6,
+     "tMax": -10.1,
+     "tMin": -15.1
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 2,
+     "tMax": -0.6,
+     "tMin": -16
     }
    ],
-   "pastSnowCm": 3.6
+   "pastSnowCm": 5.9
   },
   "sapporo-kokusai": {
    "state": null,
@@ -672,54 +672,54 @@
    ],
    "officialCamUrl": "https://www.sapporo-kokusai.jp/live.php",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/sapporo-kokusai/",
-   "tempC": -8.6,
-   "windKmh": 10.7,
-   "weatherCode": 2,
+   "tempC": -8,
+   "windKmh": 6.7,
+   "weatherCode": 71,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 4.8,
-     "tMax": -0.8,
-     "tMin": -12.1
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 2.2,
-     "tMax": -7.8,
-     "tMin": -12.2
+     "snowCm": 3.8,
+     "tMax": -7,
+     "tMin": -11.3
     },
     {
      "date": "2026-12-26",
-     "snowCm": 23.2,
-     "tMax": -6.3,
-     "tMin": -16.5
+     "snowCm": 17.7,
+     "tMax": -6.2,
+     "tMin": -17.2
     },
     {
      "date": "2026-12-27",
-     "snowCm": 2.7,
-     "tMax": -11.5,
-     "tMin": -16.6
+     "snowCm": 2.9,
+     "tMax": -11.4,
+     "tMin": -15.7
     },
     {
      "date": "2026-12-28",
-     "snowCm": 2.9,
-     "tMax": -7.6,
-     "tMin": -13
+     "snowCm": 2.2,
+     "tMax": -8.1,
+     "tMin": -16.7
     },
     {
      "date": "2026-12-29",
-     "snowCm": 0.6,
-     "tMax": -8.7,
-     "tMin": -14.9
+     "snowCm": 1.3,
+     "tMax": -9.1,
+     "tMin": -15.1
     },
     {
      "date": "2026-12-30",
-     "snowCm": 1.5,
-     "tMax": -10.4,
-     "tMin": -16.6
+     "snowCm": 0.8,
+     "tMax": -10.7,
+     "tMin": -16.1
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 1.7,
+     "tMax": -0.2,
+     "tMin": -17.3
     }
    ],
-   "pastSnowCm": 6.9
+   "pastSnowCm": 8.1
   },
   "kamui": {
    "state": null,
@@ -745,54 +745,54 @@
    "cams": [],
    "officialCamUrl": "https://www.kamui-skilinks.com/",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/kamui/",
-   "tempC": -5.7,
-   "windKmh": 8.5,
-   "weatherCode": 1,
+   "tempC": -5.2,
+   "windKmh": 6.3,
+   "weatherCode": 71,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 0.3,
-     "tMax": 0.7,
-     "tMin": -8.6
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 2.4,
-     "tMax": -4.5,
-     "tMin": -10.4
+     "snowCm": 2.9,
+     "tMax": -4,
+     "tMin": -10
     },
     {
      "date": "2026-12-26",
-     "snowCm": 8.7,
-     "tMax": -3.4,
-     "tMin": -18.4
+     "snowCm": 9.7,
+     "tMax": -3.5,
+     "tMin": -16.2
     },
     {
      "date": "2026-12-27",
-     "snowCm": 2.4,
-     "tMax": -7.9,
-     "tMin": -19.1
+     "snowCm": 2.3,
+     "tMax": -8.3,
+     "tMin": -15.4
     },
     {
      "date": "2026-12-28",
-     "snowCm": 1,
-     "tMax": -4.3,
-     "tMin": -12.8
+     "snowCm": 1.4,
+     "tMax": -5.1,
+     "tMin": -15
     },
     {
      "date": "2026-12-29",
-     "snowCm": 0.8,
-     "tMax": -5.5,
-     "tMin": -17.6
+     "snowCm": 1.3,
+     "tMax": -4.9,
+     "tMin": -16.7
     },
     {
      "date": "2026-12-30",
-     "snowCm": 3.4,
-     "tMax": -7.6,
-     "tMin": -18
+     "snowCm": 3.2,
+     "tMax": -8.1,
+     "tMin": -16.6
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 0.4,
+     "tMax": -5,
+     "tMin": -14.7
     }
    ],
-   "pastSnowCm": 1.7
+   "pastSnowCm": 1.9
   },
   "appi": {
    "state": null,
@@ -804,7 +804,7 @@
    "snowBaseCm": null,
    "snowText": "30 cm",
    "newSnowCm": 0,
-   "reportedAt": "12/24 11:00",
+   "reportedAt": "12/25 06:00",
    "officialReportUrl": "https://www.appi.co.jp/snow-mountain-resort/info/",
    "subAreas": [
     {
@@ -818,7 +818,7 @@
      "snowBaseCm": null,
      "snowText": "30 cm",
      "newSnowCm": 0,
-     "reportedAt": "12/24 11:00",
+     "reportedAt": "12/25 06:00",
      "officialReportUrl": "https://www.appi.co.jp/snow-mountain-resort/info/"
     }
    ],
@@ -837,51 +837,51 @@
    "cams": [],
    "officialCamUrl": null,
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/appi/",
-   "tempC": -1.5,
-   "windKmh": 12.6,
-   "weatherCode": 1,
+   "tempC": -1.3,
+   "windKmh": 5.6,
+   "weatherCode": 3,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 0,
-     "tMax": 4.2,
-     "tMin": -3
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 9.5,
-     "tMax": 0,
-     "tMin": -4.5
+     "snowCm": 9.3,
+     "tMax": 2.5,
+     "tMin": -4.3
     },
     {
      "date": "2026-12-26",
-     "snowCm": 4.4,
-     "tMax": 1.4,
-     "tMin": -9.6
+     "snowCm": 4.6,
+     "tMax": 1.9,
+     "tMin": -10.1
     },
     {
      "date": "2026-12-27",
-     "snowCm": 1.4,
-     "tMax": -4.6,
-     "tMin": -10.4
+     "snowCm": 2.6,
+     "tMax": -5,
+     "tMin": -11.3
     },
     {
      "date": "2026-12-28",
-     "snowCm": 7.2,
-     "tMax": 0,
-     "tMin": -7.7
+     "snowCm": 7.7,
+     "tMax": -0.1,
+     "tMin": -8.1
     },
     {
      "date": "2026-12-29",
-     "snowCm": 0.5,
+     "snowCm": 0.2,
      "tMax": -1.5,
-     "tMin": -12.5
+     "tMin": -9.1
     },
     {
      "date": "2026-12-30",
-     "snowCm": 1.7,
-     "tMax": -3.1,
-     "tMin": -10.9
+     "snowCm": 1.5,
+     "tMax": -2.4,
+     "tMin": -10.5
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 0.4,
+     "tMax": -0.7,
+     "tMin": -11.3
     }
    ],
    "pastSnowCm": 0.1
@@ -943,51 +943,51 @@
    ],
    "officialCamUrl": "https://zaomountainresort.com/live-camera/",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/zao-onsen/",
-   "tempC": -1.9,
-   "windKmh": 6.2,
-   "weatherCode": 0,
+   "tempC": -1.8,
+   "windKmh": 2.2,
+   "weatherCode": 75,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 0,
-     "tMax": 3.3,
-     "tMin": -3.6
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 8.8,
-     "tMax": 0.6,
+     "snowCm": 8.3,
+     "tMax": 2.5,
      "tMin": -3.6
     },
     {
      "date": "2026-12-26",
-     "snowCm": 4.9,
-     "tMax": 0.2,
-     "tMin": -9.9
+     "snowCm": 2.5,
+     "tMax": 0.7,
+     "tMin": -10.2
     },
     {
      "date": "2026-12-27",
      "snowCm": 0.3,
-     "tMax": -5.2,
-     "tMin": -12.1
+     "tMax": -4.4,
+     "tMin": -10.2
     },
     {
      "date": "2026-12-28",
-     "snowCm": 1.9,
-     "tMax": 1.5,
-     "tMin": -8
+     "snowCm": 1.4,
+     "tMax": 1,
+     "tMin": -6.8
     },
     {
      "date": "2026-12-29",
-     "snowCm": 1.5,
-     "tMax": -2.5,
-     "tMin": -9.1
+     "snowCm": 1.4,
+     "tMax": -2.3,
+     "tMin": -9.5
     },
     {
      "date": "2026-12-30",
-     "snowCm": 1.1,
-     "tMax": -4,
-     "tMin": -12.7
+     "snowCm": 0,
+     "tMax": -2.6,
+     "tMin": -13.4
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 1,
+     "tMax": -2.7,
+     "tMin": -13.8
     }
    ],
    "pastSnowCm": 0
@@ -1021,54 +1021,54 @@
    ],
    "officialCamUrl": "https://www.getokogen.com/winter/index.html",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/geto-kogen/",
-   "tempC": -3,
-   "windKmh": 20.3,
-   "weatherCode": 1,
+   "tempC": -3.5,
+   "windKmh": 9,
+   "weatherCode": 75,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 2.7,
-     "tMax": 4.2,
-     "tMin": -4.1
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 12.8,
-     "tMax": 1.2,
-     "tMin": -4.7
+     "snowCm": 9.4,
+     "tMax": 2.1,
+     "tMin": -4.6
     },
     {
      "date": "2026-12-26",
-     "snowCm": 20.9,
-     "tMax": 1.1,
-     "tMin": -10.7
+     "snowCm": 21.1,
+     "tMax": -0.6,
+     "tMin": -11.5
     },
     {
      "date": "2026-12-27",
-     "snowCm": 4.2,
-     "tMax": -6.9,
-     "tMin": -10.7
+     "snowCm": 6,
+     "tMax": -6.8,
+     "tMin": -10.8
     },
     {
      "date": "2026-12-28",
-     "snowCm": 7.1,
-     "tMax": 0.8,
-     "tMin": -10.6
+     "snowCm": 7.2,
+     "tMax": 0.2,
+     "tMin": -10.5
     },
     {
      "date": "2026-12-29",
-     "snowCm": 2.8,
-     "tMax": -3.5,
-     "tMin": -10.3
+     "snowCm": 3.8,
+     "tMax": -3.7,
+     "tMin": -8.6
     },
     {
      "date": "2026-12-30",
-     "snowCm": 2.7,
-     "tMax": -5.5,
-     "tMin": -9.2
+     "snowCm": 2.4,
+     "tMax": -4.6,
+     "tMin": -8.7
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 0.4,
+     "tMax": -3.7,
+     "tMin": -10.9
     }
    ],
-   "pastSnowCm": 0.7
+   "pastSnowCm": 3.4
   },
   "hakkoda": {
    "state": null,
@@ -1094,54 +1094,54 @@
    "cams": [],
    "officialCamUrl": null,
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/hakkoda/",
-   "tempC": -6.2,
-   "windKmh": 15.2,
+   "tempC": -4.9,
+   "windKmh": 8.8,
    "weatherCode": 3,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 12,
-     "tMax": 1.1,
-     "tMin": -7
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 8.4,
-     "tMax": -2.8,
-     "tMin": -7.8
+     "snowCm": 6.5,
+     "tMax": -0.4,
+     "tMin": -7.9
     },
     {
      "date": "2026-12-26",
-     "snowCm": 25.3,
-     "tMax": -1.7,
-     "tMin": -13.3
+     "snowCm": 25.5,
+     "tMax": -1.6,
+     "tMin": -14.3
     },
     {
      "date": "2026-12-27",
-     "snowCm": 3,
-     "tMax": -10.3,
+     "snowCm": 3.1,
+     "tMax": -9.8,
      "tMin": -13.3
     },
     {
      "date": "2026-12-28",
-     "snowCm": 4.3,
-     "tMax": -3.6,
-     "tMin": -11.5
+     "snowCm": 5.7,
+     "tMax": -3.9,
+     "tMin": -10.5
     },
     {
      "date": "2026-12-29",
-     "snowCm": 3.2,
-     "tMax": -6.7,
-     "tMin": -11.2
+     "snowCm": 4.6,
+     "tMax": -7.5,
+     "tMin": -10.9
     },
     {
      "date": "2026-12-30",
-     "snowCm": 5.2,
-     "tMax": -8.7,
-     "tMin": -12.6
+     "snowCm": 4.6,
+     "tMax": -8.3,
+     "tMin": -11.8
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 0.3,
+     "tMax": -0.3,
+     "tMin": -12.3
     }
    ],
-   "pastSnowCm": 2
+   "pastSnowCm": 14.1
   },
   "nekoma": {
    "state": null,
@@ -1167,80 +1167,80 @@
    "cams": [],
    "officialCamUrl": null,
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/nekoma/",
-   "tempC": -2,
-   "windKmh": 6.8,
-   "weatherCode": 0,
+   "tempC": 0.5,
+   "windKmh": 12.2,
+   "weatherCode": 61,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 0.4,
-     "tMax": 2.6,
-     "tMin": -3
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 13.5,
-     "tMax": 0.8,
-     "tMin": -3.6
+     "snowCm": 0,
+     "tMax": 2.2,
+     "tMin": -4
     },
     {
      "date": "2026-12-26",
-     "snowCm": 1.6,
-     "tMax": 0,
-     "tMin": -10.5
+     "snowCm": 1,
+     "tMax": 0.2,
+     "tMin": -11
     },
     {
      "date": "2026-12-27",
      "snowCm": 0,
-     "tMax": -5.5,
-     "tMin": -12.7
+     "tMax": -4.5,
+     "tMin": -12
     },
     {
      "date": "2026-12-28",
-     "snowCm": 6.4,
-     "tMax": 0.5,
-     "tMin": -10.4
+     "snowCm": 7.4,
+     "tMax": 0.2,
+     "tMin": -7.2
     },
     {
      "date": "2026-12-29",
-     "snowCm": 3.1,
-     "tMax": -2.8,
-     "tMin": -10.6
+     "snowCm": 3.4,
+     "tMax": -2.6,
+     "tMin": -8.6
     },
     {
      "date": "2026-12-30",
-     "snowCm": 0.8,
-     "tMax": -3.8,
-     "tMin": -9.1
+     "snowCm": 0.6,
+     "tMax": -3.9,
+     "tMin": -11.8
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 1,
+     "tMax": -1.5,
+     "tMin": -13.8
     }
    ],
-   "pastSnowCm": 0.1
+   "pastSnowCm": 0.4
   },
   "grandeco": {
-   "state": "部分營業",
-   "liftsOpen": 2,
-   "liftsTotal": 4,
+   "state": null,
+   "liftsOpen": null,
+   "liftsTotal": null,
    "runsOpen": null,
    "runsTotal": null,
-   "snowTopCm": 40,
+   "snowTopCm": null,
    "snowBaseCm": null,
-   "snowText": "40 cm",
+   "snowText": null,
    "newSnowCm": null,
-   "reportedAt": "12/24 07:45",
+   "reportedAt": null,
    "officialReportUrl": "https://grandecoresort.co.jp/snow/course/",
    "subAreas": [
     {
      "name": "Grandeco",
-     "state": "部分營業",
-     "liftsOpen": 2,
-     "liftsTotal": 4,
+     "state": null,
+     "liftsOpen": null,
+     "liftsTotal": null,
      "runsOpen": null,
      "runsTotal": null,
-     "snowTopCm": 40,
+     "snowTopCm": null,
      "snowBaseCm": null,
-     "snowText": "40 cm",
+     "snowText": null,
      "newSnowCm": null,
-     "reportedAt": "12/24 07:45",
+     "reportedAt": null,
      "officialReportUrl": "https://grandecoresort.co.jp/snow/course/"
     }
    ],
@@ -1259,54 +1259,54 @@
    "cams": [],
    "officialCamUrl": "https://grandecoresort.co.jp/snow/",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/grandeco/",
-   "tempC": -0.9,
-   "windKmh": 6.9,
-   "weatherCode": 0,
+   "tempC": 1.8,
+   "windKmh": 8.9,
+   "weatherCode": 61,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 0,
-     "tMax": 3.6,
-     "tMin": -2.6
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 2.5,
-     "tMax": 2.1,
-     "tMin": -3.1
+     "snowCm": 0,
+     "tMax": 3.4,
+     "tMin": -2.9
     },
     {
      "date": "2026-12-26",
-     "snowCm": 3.1,
-     "tMax": 1.1,
-     "tMin": -9.9
+     "snowCm": 2.4,
+     "tMax": 1.3,
+     "tMin": -9.3
     },
     {
      "date": "2026-12-27",
      "snowCm": 0,
-     "tMax": -4,
-     "tMin": -11.1
+     "tMax": -3.4,
+     "tMin": -10.9
     },
     {
      "date": "2026-12-28",
-     "snowCm": 6.7,
-     "tMax": 1.5,
-     "tMin": -8
+     "snowCm": 7.7,
+     "tMax": 1.3,
+     "tMin": -5.6
     },
     {
      "date": "2026-12-29",
-     "snowCm": 4.1,
-     "tMax": -1.7,
-     "tMin": -8.4
+     "snowCm": 4.6,
+     "tMax": -1.2,
+     "tMin": -6.8
     },
     {
      "date": "2026-12-30",
      "snowCm": 1.1,
-     "tMax": -2,
-     "tMin": -7.1
+     "tMax": -1.8,
+     "tMin": -9.5
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 0.5,
+     "tMax": 0.2,
+     "tMin": -11.6
     }
    ],
-   "pastSnowCm": 0.1
+   "pastSnowCm": 0
   },
   "shizukuishi": {
    "state": null,
@@ -1332,51 +1332,51 @@
    "cams": [],
    "officialCamUrl": "https://www.princehotels.co.jp/ski/shizukuishi/livecamera/",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/shizukuishi/",
-   "tempC": 1.6,
-   "windKmh": 3.6,
-   "weatherCode": 0,
+   "tempC": 0.4,
+   "windKmh": 2.6,
+   "weatherCode": 3,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 0,
-     "tMax": 7.1,
-     "tMin": -0.1
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 9.7,
-     "tMax": 0.3,
-     "tMin": -2.7
+     "snowCm": 5.2,
+     "tMax": 3.7,
+     "tMin": -2.3
     },
     {
      "date": "2026-12-26",
-     "snowCm": 0.4,
-     "tMax": 2.4,
-     "tMin": -7
+     "snowCm": 0.7,
+     "tMax": 3.7,
+     "tMin": -7.2
     },
     {
      "date": "2026-12-27",
-     "snowCm": 0.7,
-     "tMax": -1.9,
-     "tMin": -9.4
+     "snowCm": 0.8,
+     "tMax": -1.5,
+     "tMin": -9.1
     },
     {
      "date": "2026-12-28",
-     "snowCm": 10.3,
-     "tMax": 1.2,
-     "tMin": -7.3
+     "snowCm": 6.4,
+     "tMax": 1.8,
+     "tMin": -7.9
     },
     {
      "date": "2026-12-29",
-     "snowCm": 0.6,
-     "tMax": 0.9,
-     "tMin": -11.3
+     "snowCm": 0.1,
+     "tMax": 0.7,
+     "tMin": -8
     },
     {
      "date": "2026-12-30",
-     "snowCm": 0.8,
-     "tMax": -0.5,
-     "tMin": -10.9
+     "snowCm": 0.4,
+     "tMax": 0.4,
+     "tMin": -8
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 0.4,
+     "tMax": 0.7,
+     "tMin": -9.3
     }
    ],
    "pastSnowCm": 0.1
@@ -1405,54 +1405,54 @@
    "cams": [],
    "officialCamUrl": null,
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/gala-yuzawa/",
-   "tempC": 4.2,
-   "windKmh": 5.6,
-   "weatherCode": 3,
+   "tempC": 6.7,
+   "windKmh": 6.3,
+   "weatherCode": 53,
    "forecast": [
-    {
-     "date": "2026-12-24",
-     "snowCm": 0,
-     "tMax": 8.4,
-     "tMin": 3.2
-    },
     {
      "date": "2026-12-25",
      "snowCm": 0,
-     "tMax": 6.4,
-     "tMin": 2.1
+     "tMax": 7.4,
+     "tMin": 2.2
     },
     {
      "date": "2026-12-26",
-     "snowCm": 15.3,
-     "tMax": 4,
-     "tMin": -3.4
+     "snowCm": 16,
+     "tMax": 4.2,
+     "tMin": -3.7
     },
     {
      "date": "2026-12-27",
-     "snowCm": 0.8,
-     "tMax": 0.8,
-     "tMin": -12.8
+     "snowCm": 2,
+     "tMax": 1.5,
+     "tMin": -4.7
     },
     {
      "date": "2026-12-28",
-     "snowCm": 1.1,
-     "tMax": 7.6,
-     "tMin": -8.7
+     "snowCm": 0.6,
+     "tMax": 7,
+     "tMin": -8.9
     },
     {
      "date": "2026-12-29",
-     "snowCm": 8.9,
-     "tMax": 1.5,
-     "tMin": -3.6
+     "snowCm": 7.1,
+     "tMax": 2.1,
+     "tMin": -2.4
     },
     {
      "date": "2026-12-30",
-     "snowCm": 13.7,
-     "tMax": 1.2,
-     "tMin": -3.1
+     "snowCm": 2.2,
+     "tMax": 2.1,
+     "tMin": -9.6
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 0,
+     "tMax": 5.4,
+     "tMin": -9.7
     }
    ],
-   "pastSnowCm": 0.2
+   "pastSnowCm": 0
   },
   "naeba": {
    "state": null,
@@ -1478,54 +1478,54 @@
    "cams": [],
    "officialCamUrl": "https://www.princehotels.co.jp/ski/naeba/livecamera/",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/naeba/",
-   "tempC": 0.3,
-   "windKmh": 8.7,
-   "weatherCode": 3,
+   "tempC": 1.1,
+   "windKmh": 6.6,
+   "weatherCode": 63,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 0,
-     "tMax": 5.6,
-     "tMin": -0.6
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 3.1,
-     "tMax": 2.3,
-     "tMin": -1
+     "snowCm": 1.8,
+     "tMax": 3.2,
+     "tMin": -0.8
     },
     {
      "date": "2026-12-26",
-     "snowCm": 9.5,
-     "tMax": 2.1,
-     "tMin": -7.5
+     "snowCm": 6.4,
+     "tMax": 2.3,
+     "tMin": -7.8
     },
     {
      "date": "2026-12-27",
-     "snowCm": 0.3,
-     "tMax": -2.6,
-     "tMin": -10.3
+     "snowCm": 0,
+     "tMax": -1.4,
+     "tMin": -9.5
     },
     {
      "date": "2026-12-28",
-     "snowCm": 0,
-     "tMax": 2.7,
-     "tMin": -10.1
+     "snowCm": 0.1,
+     "tMax": 2.5,
+     "tMin": -10
     },
     {
      "date": "2026-12-29",
-     "snowCm": 3.3,
-     "tMax": -1.3,
-     "tMin": -6.6
+     "snowCm": 2.8,
+     "tMax": 0.7,
+     "tMin": -5.3
     },
     {
      "date": "2026-12-30",
-     "snowCm": 6,
-     "tMax": -2.5,
-     "tMin": -6.5
+     "snowCm": 2.1,
+     "tMax": -2.6,
+     "tMin": -7.3
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 1.1,
+     "tMax": 0.4,
+     "tMin": -7.6
     }
    ],
-   "pastSnowCm": 0.2
+   "pastSnowCm": 0
   },
   "kagura": {
    "state": null,
@@ -1551,54 +1551,54 @@
    "cams": [],
    "officialCamUrl": "https://www.princehotels.co.jp/ski/kagura/livecamera/",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/kagura/",
-   "tempC": -2.2,
-   "windKmh": 8.9,
-   "weatherCode": 3,
+   "tempC": 1.5,
+   "windKmh": 10.2,
+   "weatherCode": 61,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 4.1,
-     "tMax": 1.3,
-     "tMin": -3.4
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 0.7,
-     "tMax": 2.7,
-     "tMin": -3.4
+     "snowCm": 0.6,
+     "tMax": 4,
+     "tMin": -2.6
     },
     {
      "date": "2026-12-26",
-     "snowCm": 30,
-     "tMax": -1.3,
-     "tMin": -10.6
+     "snowCm": 21.4,
+     "tMax": -1.4,
+     "tMin": -11.1
     },
     {
      "date": "2026-12-27",
-     "snowCm": 1.6,
-     "tMax": -5.8,
-     "tMin": -13.1
+     "snowCm": 0.7,
+     "tMax": -5.3,
+     "tMin": -11.4
     },
     {
      "date": "2026-12-28",
-     "snowCm": 0.1,
+     "snowCm": 0.6,
      "tMax": 1.1,
-     "tMin": -10.4
+     "tMin": -9.7
     },
     {
      "date": "2026-12-29",
-     "snowCm": 5.7,
-     "tMax": -3.8,
-     "tMin": -9
+     "snowCm": 6.4,
+     "tMax": -3,
+     "tMin": -9.3
     },
     {
      "date": "2026-12-30",
-     "snowCm": 5.3,
-     "tMax": -5.6,
-     "tMin": -9.7
+     "snowCm": 1.5,
+     "tMax": -4.7,
+     "tMin": -10.8
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 1.5,
+     "tMax": 1,
+     "tMin": -9.8
     }
    ],
-   "pastSnowCm": 0.2
+   "pastSnowCm": 4.1
   },
   "ishiuchi-maruyama": {
    "state": null,
@@ -1624,54 +1624,54 @@
    "cams": [],
    "officialCamUrl": "https://ishiuchi.or.jp/winter/livecamera/",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/ishiuchi-maruyama/",
-   "tempC": 5,
-   "windKmh": 3.6,
-   "weatherCode": 3,
+   "tempC": 6.3,
+   "windKmh": 2.1,
+   "weatherCode": 51,
    "forecast": [
-    {
-     "date": "2026-12-24",
-     "snowCm": 0,
-     "tMax": 9.1,
-     "tMin": 3.4
-    },
     {
      "date": "2026-12-25",
      "snowCm": 0,
-     "tMax": 6.9,
-     "tMin": 2.3
+     "tMax": 7.8,
+     "tMin": 2.4
     },
     {
      "date": "2026-12-26",
-     "snowCm": 10.2,
-     "tMax": 4.8,
-     "tMin": -2.8
+     "snowCm": 13,
+     "tMax": 4.9,
+     "tMin": -3.3
     },
     {
      "date": "2026-12-27",
-     "snowCm": 0.8,
-     "tMax": 1.7,
-     "tMin": -12.1
+     "snowCm": 1.6,
+     "tMax": 2.5,
+     "tMin": -4.1
     },
     {
      "date": "2026-12-28",
-     "snowCm": 0.7,
-     "tMax": 8.3,
-     "tMin": -8
+     "snowCm": 0,
+     "tMax": 7.7,
+     "tMin": -8.2
     },
     {
      "date": "2026-12-29",
-     "snowCm": 3.2,
-     "tMax": 2.2,
-     "tMin": -2.9
+     "snowCm": 0.7,
+     "tMax": 2.8,
+     "tMin": -1.7
     },
     {
      "date": "2026-12-30",
-     "snowCm": 3.9,
-     "tMax": 1.9,
-     "tMin": -2.4
+     "snowCm": 1.8,
+     "tMax": 2.8,
+     "tMin": -8.9
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 0,
+     "tMax": 6.1,
+     "tMin": -9
     }
    ],
-   "pastSnowCm": 0.1
+   "pastSnowCm": 0
   },
   "lotte-arai": {
    "state": null,
@@ -1701,54 +1701,54 @@
    "cams": [],
    "officialCamUrl": "https://www.lottehotel.com/arai-resort/ja/snow-season",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/lotte-arai/",
-   "tempC": 5.1,
-   "windKmh": 3.4,
-   "weatherCode": 3,
+   "tempC": 4.5,
+   "windKmh": 3.8,
+   "weatherCode": 53,
    "forecast": [
-    {
-     "date": "2026-12-24",
-     "snowCm": 0,
-     "tMax": 9.4,
-     "tMin": 3.2
-    },
     {
      "date": "2026-12-25",
      "snowCm": 0,
-     "tMax": 5.8,
-     "tMin": 2.3
+     "tMax": 6.4,
+     "tMin": 2.5
     },
     {
      "date": "2026-12-26",
-     "snowCm": 28.8,
-     "tMax": 3.3,
-     "tMin": -2.9
+     "snowCm": 17.6,
+     "tMax": 3.5,
+     "tMin": -3.7
     },
     {
      "date": "2026-12-27",
-     "snowCm": 7.4,
-     "tMax": 0.5,
-     "tMin": -7.2
+     "snowCm": 3.2,
+     "tMax": 1.3,
+     "tMin": -3.3
     },
     {
      "date": "2026-12-28",
-     "snowCm": 2.9,
-     "tMax": 6.2,
-     "tMin": -6.6
+     "snowCm": 1.3,
+     "tMax": 6.5,
+     "tMin": -6.5
     },
     {
      "date": "2026-12-29",
-     "snowCm": 3.1,
-     "tMax": 1.8,
-     "tMin": -3.6
+     "snowCm": 3.4,
+     "tMax": 1.6,
+     "tMin": -2.6
     },
     {
      "date": "2026-12-30",
-     "snowCm": 22.6,
-     "tMax": 0.5,
-     "tMin": -3.5
+     "snowCm": 4.2,
+     "tMax": 2,
+     "tMin": -4.7
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 0,
+     "tMax": 5.3,
+     "tMin": -4.1
     }
    ],
-   "pastSnowCm": 0.1
+   "pastSnowCm": 0
   },
   "akakura-onsen": {
    "state": null,
@@ -1774,54 +1774,54 @@
    "cams": [],
    "officialCamUrl": null,
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/akakura-onsen/",
-   "tempC": 1.9,
-   "windKmh": 4.9,
-   "weatherCode": 3,
+   "tempC": 4.7,
+   "windKmh": 2.1,
+   "weatherCode": 53,
    "forecast": [
-    {
-     "date": "2026-12-24",
-     "snowCm": 0,
-     "tMax": 7.1,
-     "tMin": 0.3
-    },
     {
      "date": "2026-12-25",
      "snowCm": 0,
-     "tMax": 4.8,
-     "tMin": -0.1
+     "tMax": 5.8,
+     "tMin": 0.4
     },
     {
      "date": "2026-12-26",
-     "snowCm": 31.2,
-     "tMax": 1.1,
-     "tMin": -6.2
+     "snowCm": 21.6,
+     "tMax": 1.5,
+     "tMin": -6.5
     },
     {
      "date": "2026-12-27",
-     "snowCm": 4.5,
-     "tMax": -2,
-     "tMin": -7.5
+     "snowCm": 1.6,
+     "tMax": -1.5,
+     "tMin": -6.5
     },
     {
      "date": "2026-12-28",
-     "snowCm": 0.9,
-     "tMax": 2.4,
-     "tMin": -6.6
+     "snowCm": 1.2,
+     "tMax": 3.2,
+     "tMin": -6
     },
     {
      "date": "2026-12-29",
-     "snowCm": 5.8,
-     "tMax": 0,
-     "tMin": -3.4
+     "snowCm": 4.8,
+     "tMax": 0.1,
+     "tMin": -3.7
     },
     {
      "date": "2026-12-30",
-     "snowCm": 8.5,
-     "tMax": -2.1,
-     "tMin": -5.3
+     "snowCm": 0.8,
+     "tMax": -0.3,
+     "tMin": -4.3
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 0,
+     "tMax": 3.3,
+     "tMin": -3.9
     }
    ],
-   "pastSnowCm": 0.2
+   "pastSnowCm": 0
   },
   "myoko-suginohara": {
    "state": null,
@@ -1847,51 +1847,51 @@
    "cams": [],
    "officialCamUrl": "https://www.princehotels.co.jp/ski/myoko/livecamera/",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/myoko-suginohara/",
-   "tempC": -0.9,
-   "windKmh": 5.4,
-   "weatherCode": 3,
+   "tempC": 2.7,
+   "windKmh": 6.1,
+   "weatherCode": 61,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 0.1,
-     "tMax": 3,
-     "tMin": -2.5
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 0.6,
-     "tMax": 2.9,
-     "tMin": -2.5
+     "snowCm": 0.2,
+     "tMax": 3.8,
+     "tMin": -1.5
     },
     {
      "date": "2026-12-26",
-     "snowCm": 34.7,
+     "snowCm": 30.2,
      "tMax": -1.5,
-     "tMin": -9
+     "tMin": -9.3
     },
     {
      "date": "2026-12-27",
-     "snowCm": 5.7,
-     "tMax": -5.2,
-     "tMin": -11.8
+     "snowCm": 1.8,
+     "tMax": -4.5,
+     "tMin": -9.2
     },
     {
      "date": "2026-12-28",
-     "snowCm": 1.7,
-     "tMax": 1,
-     "tMin": -10.2
+     "snowCm": 2,
+     "tMax": 1.3,
+     "tMin": -10.3
     },
     {
      "date": "2026-12-29",
-     "snowCm": 9,
-     "tMax": -3.2,
-     "tMin": -7.1
+     "snowCm": 8.6,
+     "tMax": -3.6,
+     "tMin": -7.9
     },
     {
      "date": "2026-12-30",
-     "snowCm": 17.5,
-     "tMax": -5.3,
-     "tMin": -9.6
+     "snowCm": 1.5,
+     "tMax": -3.4,
+     "tMin": -9.3
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 2.4,
+     "tMax": 0.9,
+     "tMin": -8.3
     }
    ],
    "pastSnowCm": 0.1
@@ -1920,54 +1920,54 @@
    "cams": [],
    "officialCamUrl": "https://www.shigakogen.gr.jp/live/index.html",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/shiga-kogen/",
-   "tempC": -2.5,
-   "windKmh": 9.2,
-   "weatherCode": 3,
+   "tempC": 2.5,
+   "windKmh": 8.6,
+   "weatherCode": 61,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 4.1,
-     "tMax": 0.7,
-     "tMin": -4
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 0.1,
-     "tMax": 2.8,
-     "tMin": -3.3
+     "snowCm": 0,
+     "tMax": 3.6,
+     "tMin": -2.4
     },
     {
      "date": "2026-12-26",
-     "snowCm": 16,
-     "tMax": -1.9,
-     "tMin": -10.9
+     "snowCm": 13.7,
+     "tMax": -1.7,
+     "tMin": -11.7
     },
     {
      "date": "2026-12-27",
-     "snowCm": 0.1,
-     "tMax": -6.7,
-     "tMin": -13.3
+     "snowCm": 0.2,
+     "tMax": -6.3,
+     "tMin": -11.7
     },
     {
      "date": "2026-12-28",
-     "snowCm": 0.4,
-     "tMax": -0.5,
-     "tMin": -11.1
+     "snowCm": 0.6,
+     "tMax": -0.7,
+     "tMin": -10.9
     },
     {
      "date": "2026-12-29",
-     "snowCm": 3,
-     "tMax": -3.7,
-     "tMin": -12.5
+     "snowCm": 3.7,
+     "tMax": -2.9,
+     "tMin": -10.4
     },
     {
      "date": "2026-12-30",
-     "snowCm": 3.8,
-     "tMax": -5.7,
-     "tMin": -11.6
+     "snowCm": 0.2,
+     "tMax": -4.6,
+     "tMin": -13.2
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 2.2,
+     "tMax": -0.7,
+     "tMin": -12.8
     }
    ],
-   "pastSnowCm": 0.2
+   "pastSnowCm": 4.3
   },
   "nozawa-onsen": {
    "state": null,
@@ -1993,51 +1993,51 @@
    "cams": [],
    "officialCamUrl": "https://nozawaski.com/winter/course/livecam_map/",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/nozawa-onsen/",
-   "tempC": 3.5,
-   "windKmh": 4.6,
-   "weatherCode": 2,
+   "tempC": 5.4,
+   "windKmh": 7.2,
+   "weatherCode": 55,
    "forecast": [
-    {
-     "date": "2026-12-24",
-     "snowCm": 0,
-     "tMax": 7.8,
-     "tMin": 2
-    },
     {
      "date": "2026-12-25",
      "snowCm": 0,
-     "tMax": 6.7,
-     "tMin": 1.3
+     "tMax": 8,
+     "tMin": 1.6
     },
     {
      "date": "2026-12-26",
-     "snowCm": 20.5,
-     "tMax": 3.4,
-     "tMin": -4.2
+     "snowCm": 14.9,
+     "tMax": 4,
+     "tMin": -4.8
     },
     {
      "date": "2026-12-27",
-     "snowCm": 1.2,
-     "tMax": 0.2,
-     "tMin": -10.5
+     "snowCm": 0.4,
+     "tMax": 0.9,
+     "tMin": -5.2
     },
     {
      "date": "2026-12-28",
-     "snowCm": 0.8,
-     "tMax": 4.9,
-     "tMin": -6.8
+     "snowCm": 0.6,
+     "tMax": 4.7,
+     "tMin": -5.5
     },
     {
      "date": "2026-12-29",
-     "snowCm": 9.3,
-     "tMax": 1.1,
-     "tMin": -7.7
+     "snowCm": 7.4,
+     "tMax": 1.9,
+     "tMin": -5.9
     },
     {
      "date": "2026-12-30",
-     "snowCm": 12.5,
-     "tMax": 0.7,
-     "tMin": -6.9
+     "snowCm": 1.5,
+     "tMax": 1.6,
+     "tMin": -7.7
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 0,
+     "tMax": 5.6,
+     "tMin": -7.7
     }
    ],
    "pastSnowCm": 0
@@ -2106,80 +2106,80 @@
    ],
    "officialCamUrl": "https://www.happo-one.jp/gelande/livecamera/",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/happo-one/",
-   "tempC": 2.2,
-   "windKmh": 6.2,
-   "weatherCode": 1,
+   "tempC": 3.6,
+   "windKmh": 3.9,
+   "weatherCode": 63,
    "forecast": [
-    {
-     "date": "2026-12-24",
-     "snowCm": 0,
-     "tMax": 7.2,
-     "tMin": 0.3
-    },
     {
      "date": "2026-12-25",
      "snowCm": 0,
-     "tMax": 4.3,
-     "tMin": 0
+     "tMax": 5,
+     "tMin": 0.2
     },
     {
      "date": "2026-12-26",
-     "snowCm": 2.9,
-     "tMax": 2,
-     "tMin": -6.9
+     "snowCm": 2,
+     "tMax": 2.3,
+     "tMin": -8
     },
     {
      "date": "2026-12-27",
-     "snowCm": 0,
-     "tMax": -0.3,
-     "tMin": -7.9
+     "snowCm": 1.8,
+     "tMax": -2,
+     "tMin": -8.5
     },
     {
      "date": "2026-12-28",
-     "snowCm": 4.5,
-     "tMax": 2.6,
-     "tMin": -5.6
+     "snowCm": 3,
+     "tMax": 2.9,
+     "tMin": -5.4
     },
     {
      "date": "2026-12-29",
-     "snowCm": 9.9,
-     "tMax": 4.2,
-     "tMin": -1.9
+     "snowCm": 9.6,
+     "tMax": 4.5,
+     "tMin": -2.1
     },
     {
      "date": "2026-12-30",
-     "snowCm": 5.6,
-     "tMax": 2.8,
-     "tMin": -7.1
+     "snowCm": 4.8,
+     "tMax": 3.2,
+     "tMin": -5.6
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 0,
+     "tMax": 4,
+     "tMin": -5
     }
    ],
-   "pastSnowCm": 0.1
+   "pastSnowCm": 0
   },
   "hakuba-goryu": {
    "state": "部分營業",
-   "liftsOpen": 1,
-   "liftsTotal": 10,
-   "runsOpen": 4,
-   "runsTotal": 12,
+   "liftsOpen": null,
+   "liftsTotal": null,
+   "runsOpen": null,
+   "runsTotal": null,
    "snowTopCm": 60,
-   "snowBaseCm": 30,
-   "snowText": "山頂 60 cm、山腳 30 cm",
+   "snowBaseCm": null,
+   "snowText": "山頂 60 cm",
    "newSnowCm": null,
-   "reportedAt": "12/24 11:56",
+   "reportedAt": "12/25 06:08",
    "officialReportUrl": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/",
    "subAreas": [
     {
      "name": "白馬五龍",
      "state": "部分營業",
-     "liftsOpen": 1,
-     "liftsTotal": 10,
-     "runsOpen": 4,
-     "runsTotal": 12,
+     "liftsOpen": null,
+     "liftsTotal": null,
+     "runsOpen": null,
+     "runsTotal": null,
      "snowTopCm": 60,
-     "snowBaseCm": 30,
-     "snowText": "山頂 60 cm、山腳 30 cm",
+     "snowBaseCm": null,
+     "snowText": "山頂 60 cm",
      "newSnowCm": null,
-     "reportedAt": "12/24 11:56",
+     "reportedAt": "12/25 06:08",
      "officialReportUrl": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/"
     }
    ],
@@ -2194,80 +2194,80 @@
    "cams": [],
    "officialCamUrl": "https://www.hakubagoryu.jp/en/live-camera/",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/hakuba-goryu/",
-   "tempC": -1.9,
-   "windKmh": 4.3,
-   "weatherCode": 1,
+   "tempC": 0.4,
+   "windKmh": 3.6,
+   "weatherCode": 63,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 1.4,
-     "tMax": 1.7,
-     "tMin": -3.8
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 7.6,
-     "tMax": 1.6,
-     "tMin": -3.6
+     "snowCm": 5.8,
+     "tMax": 2.8,
+     "tMin": -3.2
     },
     {
      "date": "2026-12-26",
-     "snowCm": 9.1,
-     "tMax": -2,
-     "tMin": -10.9
+     "snowCm": 11.3,
+     "tMax": -2.2,
+     "tMin": -11.5
     },
     {
      "date": "2026-12-27",
-     "snowCm": 0.1,
-     "tMax": -5.2,
-     "tMin": -11.3
+     "snowCm": 3.7,
+     "tMax": -6.3,
+     "tMin": -11.5
     },
     {
      "date": "2026-12-28",
-     "snowCm": 7.8,
-     "tMax": -1.4,
-     "tMin": -9.7
+     "snowCm": 8.4,
+     "tMax": -0.8,
+     "tMin": -8.6
     },
     {
      "date": "2026-12-29",
-     "snowCm": 15.2,
-     "tMax": -1.6,
-     "tMin": -5.5
+     "snowCm": 14.4,
+     "tMax": -2.1,
+     "tMin": -5.1
     },
     {
      "date": "2026-12-30",
-     "snowCm": 7.7,
-     "tMax": -5.2,
-     "tMin": -12.8
+     "snowCm": 1.8,
+     "tMax": -2,
+     "tMin": -9.6
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 5.2,
+     "tMax": -0.5,
+     "tMin": -11.3
     }
    ],
-   "pastSnowCm": 0.2
+   "pastSnowCm": 1.4
   },
   "tsugaike": {
    "state": "部分營業",
-   "liftsOpen": 4,
-   "liftsTotal": 17,
+   "liftsOpen": null,
+   "liftsTotal": null,
    "runsOpen": null,
    "runsTotal": null,
    "snowTopCm": 120,
    "snowBaseCm": null,
    "snowText": "120 cm",
    "newSnowCm": null,
-   "reportedAt": "12/24 11:08",
+   "reportedAt": "12/25 06:08",
    "officialReportUrl": "https://www.hakubavalley.com/en/weather_en/",
    "subAreas": [
     {
      "name": "栂池高原",
      "state": "部分營業",
-     "liftsOpen": 4,
-     "liftsTotal": 17,
+     "liftsOpen": null,
+     "liftsTotal": null,
      "runsOpen": null,
      "runsTotal": null,
      "snowTopCm": 120,
      "snowBaseCm": null,
      "snowText": "120 cm",
      "newSnowCm": null,
-     "reportedAt": "12/24 11:08",
+     "reportedAt": "12/25 06:08",
      "officialReportUrl": "https://www.hakubavalley.com/en/weather_en/"
     }
    ],
@@ -2287,51 +2287,51 @@
    ],
    "officialCamUrl": "https://www.tsugaike.gr.jp/livecamera",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/tsugaike/",
-   "tempC": 1.1,
-   "windKmh": 6,
-   "weatherCode": 1,
+   "tempC": 2.7,
+   "windKmh": 6.1,
+   "weatherCode": 63,
    "forecast": [
-    {
-     "date": "2026-12-24",
-     "snowCm": 0,
-     "tMax": 6.1,
-     "tMin": -0.6
-    },
     {
      "date": "2026-12-25",
      "snowCm": 0,
-     "tMax": 3.5,
-     "tMin": -0.6
+     "tMax": 4.9,
+     "tMin": 0
     },
     {
      "date": "2026-12-26",
-     "snowCm": 8.9,
-     "tMax": 1.1,
-     "tMin": -7.4
+     "snowCm": 6.1,
+     "tMax": 1.2,
+     "tMin": -8.6
     },
     {
      "date": "2026-12-27",
-     "snowCm": 0.9,
-     "tMax": -1.1,
-     "tMin": -8.1
+     "snowCm": 2.5,
+     "tMax": -2.6,
+     "tMin": -9.4
     },
     {
      "date": "2026-12-28",
-     "snowCm": 4.5,
-     "tMax": 1.7,
-     "tMin": -6.5
+     "snowCm": 3.1,
+     "tMax": 2.1,
+     "tMin": -6.3
     },
     {
      "date": "2026-12-29",
-     "snowCm": 11.1,
-     "tMax": 3.4,
-     "tMin": -2.8
+     "snowCm": 9.7,
+     "tMax": 3.7,
+     "tMin": -2.9
     },
     {
      "date": "2026-12-30",
-     "snowCm": 5.9,
-     "tMax": 2,
-     "tMin": -8
+     "snowCm": 5.3,
+     "tMax": 2.4,
+     "tMin": -6.4
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 0,
+     "tMax": 3.1,
+     "tMin": -5.9
     }
    ],
    "pastSnowCm": 0
@@ -2375,54 +2375,54 @@
    "cams": [],
    "officialCamUrl": null,
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/hakuba-iwatake/",
-   "tempC": 1.2,
-   "windKmh": 6.2,
-   "weatherCode": 1,
+   "tempC": 2.7,
+   "windKmh": 3.9,
+   "weatherCode": 63,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 0,
-     "tMax": 6.2,
-     "tMin": -0.6
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 0.6,
-     "tMax": 3.3,
-     "tMin": -1
+     "snowCm": 0,
+     "tMax": 4.1,
+     "tMin": -0.7
     },
     {
      "date": "2026-12-26",
-     "snowCm": 3.6,
-     "tMax": 1.1,
-     "tMin": -7.9
+     "snowCm": 2.6,
+     "tMax": 1.3,
+     "tMin": -9
     },
     {
      "date": "2026-12-27",
-     "snowCm": 0,
-     "tMax": -1.2,
-     "tMin": -8.8
+     "snowCm": 1.8,
+     "tMax": -2.9,
+     "tMin": -9.4
     },
     {
      "date": "2026-12-28",
-     "snowCm": 4.5,
-     "tMax": 1.7,
-     "tMin": -6.5
+     "snowCm": 3,
+     "tMax": 2,
+     "tMin": -6.3
     },
     {
      "date": "2026-12-29",
-     "snowCm": 11.1,
-     "tMax": 3.3,
-     "tMin": -2.8
+     "snowCm": 10.4,
+     "tMax": 3.6,
+     "tMin": -3
     },
     {
      "date": "2026-12-30",
-     "snowCm": 5.9,
-     "tMax": 1.9,
-     "tMin": -8
+     "snowCm": 5.3,
+     "tMax": 2.3,
+     "tMin": -6.5
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 0,
+     "tMax": 3.1,
+     "tMin": -5.9
     }
    ],
-   "pastSnowCm": 0.1
+   "pastSnowCm": 0
   },
   "karuizawa": {
    "state": null,
@@ -2463,54 +2463,54 @@
    "cams": [],
    "officialCamUrl": "https://www.princehotels.co.jp/ski/karuizawa/winter/",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/karuizawa/",
-   "tempC": 1.3,
-   "windKmh": 7.2,
-   "weatherCode": 0,
+   "tempC": 2.1,
+   "windKmh": 6.4,
+   "weatherCode": 61,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 0,
-     "tMax": 6.6,
-     "tMin": 0
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 0.9,
-     "tMax": 5.7,
+     "snowCm": 0,
+     "tMax": 6.3,
      "tMin": -0.1
     },
     {
      "date": "2026-12-26",
      "snowCm": 0.1,
-     "tMax": 3.3,
-     "tMin": -9
+     "tMax": 3.2,
+     "tMin": -8.5
     },
     {
      "date": "2026-12-27",
      "snowCm": 0,
-     "tMax": -2.2,
-     "tMin": -9.8
+     "tMax": -1.1,
+     "tMin": -8.9
     },
     {
      "date": "2026-12-28",
      "snowCm": 0,
-     "tMax": 2.5,
-     "tMin": -9.5
+     "tMax": 3.1,
+     "tMin": -8.8
     },
     {
      "date": "2026-12-29",
-     "snowCm": 0.4,
-     "tMax": 2.3,
-     "tMin": -5.6
+     "snowCm": 0,
+     "tMax": 3.6,
+     "tMin": -5.9
     },
     {
      "date": "2026-12-30",
      "snowCm": 0,
-     "tMax": 0.6,
-     "tMin": -8.1
+     "tMax": 3,
+     "tMin": -4.7
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 1,
+     "tMax": 0.1,
+     "tMin": -6.2
     }
    ],
-   "pastSnowCm": 0.2
+   "pastSnowCm": 0
   },
   "sugadaira": {
    "state": "部分營業",
@@ -2522,7 +2522,7 @@
    "snowBaseCm": null,
    "snowText": "50 cm",
    "newSnowCm": null,
-   "reportedAt": "12/24 11:07",
+   "reportedAt": "12/25 06:07",
    "officialReportUrl": "https://sugadaira-snowresort.com/condition/",
    "subAreas": [
     {
@@ -2536,7 +2536,7 @@
      "snowBaseCm": null,
      "snowText": "50 cm",
      "newSnowCm": null,
-     "reportedAt": "12/24 11:07",
+     "reportedAt": "12/25 06:07",
      "officialReportUrl": "https://sugadaira-snowresort.com/condition/"
     }
    ],
@@ -2556,54 +2556,54 @@
    ],
    "officialCamUrl": "https://sugadaira-snowresort.com/",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/sugadaira/",
-   "tempC": -2.1,
-   "windKmh": 11.4,
-   "weatherCode": 3,
+   "tempC": 2,
+   "windKmh": 10.5,
+   "weatherCode": 63,
    "forecast": [
-    {
-     "date": "2026-12-24",
-     "snowCm": 3.2,
-     "tMax": 1.2,
-     "tMin": -3.9
-    },
     {
      "date": "2026-12-25",
      "snowCm": 0,
-     "tMax": 2.7,
-     "tMin": -3.9
+     "tMax": 3.1,
+     "tMin": -3.3
     },
     {
      "date": "2026-12-26",
-     "snowCm": 8.8,
-     "tMax": -1.4,
-     "tMin": -10.7
+     "snowCm": 7.1,
+     "tMax": -1.1,
+     "tMin": -11.1
     },
     {
      "date": "2026-12-27",
-     "snowCm": 0,
-     "tMax": -5.6,
+     "snowCm": 0.1,
+     "tMax": -6.1,
      "tMin": -11.8
     },
     {
      "date": "2026-12-28",
-     "snowCm": 0.1,
-     "tMax": -0.4,
-     "tMin": -11.7
+     "snowCm": 0.2,
+     "tMax": -0.3,
+     "tMin": -9.8
     },
     {
      "date": "2026-12-29",
-     "snowCm": 2,
-     "tMax": -1.6,
-     "tMin": -8.8
+     "snowCm": 2.6,
+     "tMax": -0.2,
+     "tMin": -7.7
     },
     {
      "date": "2026-12-30",
-     "snowCm": 1.3,
-     "tMax": -2.7,
-     "tMin": -11.3
+     "snowCm": 0,
+     "tMax": -2.5,
+     "tMin": -11.7
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 1.2,
+     "tMax": 1.1,
+     "tMin": -11.8
     }
    ],
-   "pastSnowCm": 0.4
+   "pastSnowCm": 3.2
   },
   "madarao": {
    "state": null,
@@ -2629,54 +2629,54 @@
    "cams": [],
    "officialCamUrl": "https://www.madarao.jp/ski/live-camera",
    "sourceUrl": "https://japanskimap.com/zh-tw/resorts/madarao/",
-   "tempC": 0.1,
-   "windKmh": 5.2,
-   "weatherCode": 2,
+   "tempC": 2.2,
+   "windKmh": 6.4,
+   "weatherCode": 55,
    "forecast": [
     {
-     "date": "2026-12-24",
-     "snowCm": 1.6,
-     "tMax": 5.6,
-     "tMin": -1.2
-    },
-    {
      "date": "2026-12-25",
-     "snowCm": 3.2,
-     "tMax": 2.4,
-     "tMin": -2.3
+     "snowCm": 2.5,
+     "tMax": 3.4,
+     "tMin": -2.1
     },
     {
      "date": "2026-12-26",
-     "snowCm": 20.2,
-     "tMax": -0.4,
-     "tMin": -7.5
+     "snowCm": 13.7,
+     "tMax": 0.3,
+     "tMin": -8.7
     },
     {
      "date": "2026-12-27",
-     "snowCm": 1.6,
-     "tMax": -3,
-     "tMin": -9.1
+     "snowCm": 1.2,
+     "tMax": -2.2,
+     "tMin": -9
     },
     {
      "date": "2026-12-28",
-     "snowCm": 1.1,
-     "tMax": 0.8,
-     "tMin": -8.2
+     "snowCm": 1.3,
+     "tMax": 1.6,
+     "tMin": -7.7
     },
     {
      "date": "2026-12-29",
-     "snowCm": 5.8,
-     "tMax": -1.6,
-     "tMin": -5
+     "snowCm": 5.5,
+     "tMax": -1.5,
+     "tMin": -5.3
     },
     {
      "date": "2026-12-30",
-     "snowCm": 8.5,
-     "tMax": -3.7,
-     "tMin": -6.9
+     "snowCm": 0.8,
+     "tMax": -1.9,
+     "tMin": -5.9
+    },
+    {
+     "date": "2026-12-31",
+     "snowCm": 2.4,
+     "tMax": 1.7,
+     "tMin": -5.5
     }
    ],
-   "pastSnowCm": 0.1
+   "pastSnowCm": 1.6
   }
  }
 }
